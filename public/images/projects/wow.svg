@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#713f12"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#bg)"/>
+  <path d="M460 90 L500 60 L495 105 Z" fill="#f59e0b" opacity="0.4"/>
+  <circle cx="480" cy="140" r="34" fill="#f59e0b" opacity="0.15"/>
+  <path d="M120 220 Q160 120 240 160 Q200 200 240 220 Z" fill="#22c55e" opacity="0.2"/>
+  <circle cx="180" cy="120" r="5" fill="#22c55e" opacity="0.8"/>
+  <circle cx="210" cy="100" r="3" fill="#22c55e" opacity="0.6"/>
+  <circle cx="240" cy="90" r="4" fill="#22c55e" opacity="0.4"/>
+  <text x="48" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">Will O' Witch</text>
+  <text x="48" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#94a3b8">Custom C++ Engine</text>
+</svg>

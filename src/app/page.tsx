@@ -1,0 +1,70 @@
+import Link from 'next/link';
+import ProjectCard from '@/components/ProjectCard';
+import Reveal from '@/components/Reveal';
+import SocialLinks from '@/components/SocialLinks';
+import { projects } from '@/data/projects';
+import { asset } from '@/lib/asset';
+import styles from './page.module.css';
+
+export default function Home() {
+  return (
+    <main>
+      <section className={styles.hero}>
+        <div className="container">
+          <Reveal>
+            <div className={styles.heroContent}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset('/images/profile.svg')}
+                alt="Pada Cherdchoothai portrait"
+                width={200}
+                height={200}
+                className={styles.avatar}
+              />
+              <h1>Pada Cherdchoothai</h1>
+              <p className={styles.role}>
+                Gameplay Programmer <span className={styles.divider}>·</span>{' '}
+                Technical Designer
+              </p>
+              <p className={styles.pitch}>
+                I build game systems that feel great to play and tools that feel
+                great to design with — from custom C++ engines to networked
+                VR multiplayer.
+              </p>
+              <div className={styles.actions}>
+                <a href="#projects" className={styles.primaryBtn}>
+                  View Projects
+                </a>
+                <Link href="/contact/" className={styles.secondaryBtn}>
+                  Get in Touch
+                </Link>
+              </div>
+              <SocialLinks />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="projects" className={styles.projects}>
+        <div className="container">
+          <Reveal>
+            <h2 className={styles.sectionTitle}>
+              Projects<span className={styles.titleDot}>.</span>
+            </h2>
+            <p className={styles.sectionSub}>
+              Five games across Unity, Unreal Engine 5, and a from-scratch C++
+              engine — 2022 to today.
+            </p>
+          </Reveal>
+          <div className={styles.grid}>
+            {projects.map((project, i) => (
+              <Reveal key={project.slug} delay={Math.min(i, 2) * 80}>
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

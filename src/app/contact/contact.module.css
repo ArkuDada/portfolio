@@ -1,0 +1,80 @@
+.contact {
+  padding: var(--space-16) 0;
+}
+
+.container {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  text-align: center;
+}
+
+.dot {
+  color: var(--color-accent);
+}
+
+.intro {
+  margin-top: var(--space-4);
+  font-size: 1.0625rem;
+}
+
+.emailCard {
+  margin-top: var(--space-12);
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.emailLabel {
+  font-size: 0.9375rem;
+}
+
+.emailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: #052e16;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.emailBtn:hover {
+  background-color: var(--color-accent-hover);
+  color: #052e16;
+  transform: translateY(-1px);
+}
+
+.socialsSection {
+  margin-top: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.socialsLabel {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: var(--space-12) 0;
+  }
+
+  .emailBtn {
+    width: 100%;
+    justify-content: center;
+    word-break: break-all;
+  }
+}
