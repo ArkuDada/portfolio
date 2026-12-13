@@ -18,9 +18,8 @@ export default function Contact() {
             Get in Touch<span className={styles.dot}>.</span>
           </h1>
           <p className={styles.intro}>
-            Have questions about my work, or an opportunity you think I&apos;d
-            be a fit for? I&apos;d love to hear from you — I typically respond
-            within 24–48 hours.
+            If you have a question about my work or a role you think I&apos;d
+            fit, email me. I usually reply within two days.
           </p>
         </Reveal>
 

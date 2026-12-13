@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s — Pada Cherdchoothai',
   },
   description:
-    'Portfolio of Pada Cherdchoothai, a gameplay programmer and technical designer specializing in game systems, custom engines, networking, and tools.',
+    'Portfolio of Pada Cherdchoothai, a gameplay programmer and technical designer. Game systems, custom engines, networking and tools.',
   keywords: [
     'gameplay programmer',
     'technical designer',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Pada Cherdchoothai — Gameplay Programmer & Technical Designer',
     description:
-      'Games across Unity, Unreal Engine 5, and a custom C++ engine, including an award-winning Steam release.',
+      'Games in Unity, Unreal Engine 5 and a custom C++ engine, including a GGJ 2026 winner now on Steam.',
     type: 'website',
   },
 };

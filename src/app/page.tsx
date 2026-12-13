@@ -27,10 +27,10 @@ export default function Home() {
                 Technical Designer
               </p>
               <p className={styles.pitch}>
-                I build game systems that feel great to play and tools that feel
-                great to design with — from a Steam puzzle game I led and
-                programmed solo to custom C++ engines and networked VR
-                multiplayer.
+                I write gameplay systems and the tools designers use to build
+                on them. Recently I led Anonymized, a puzzle game on Steam,
+                and wrote all of its code. Before that I worked on a custom
+                C++ engine and networked VR multiplayer.
               </p>
               <p className={styles.pitch}>
                 Master&apos;s student open to internship, co-op and full-time
@@ -57,8 +57,8 @@ export default function Home() {
               Projects<span className={styles.titleDot}>.</span>
             </h2>
             <p className={styles.sectionSub}>
-              Games across Unity, Unreal Engine 5, and a from-scratch C++
-              engine, from game jams to a Steam release.
+              Unity, Unreal Engine 5 and a custom C++ engine. Game jams,
+              student projects and a Steam release.
             </p>
           </Reveal>
           <div className={styles.grid}>
