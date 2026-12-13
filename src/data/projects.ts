@@ -30,7 +30,7 @@ export const projects: Project[] = [
     year: '2026',
     tagline: 'Award-winning colour-shifting puzzle game — demo on Steam',
     description:
-      'A grid-based logic puzzle game where you play as a digital rat hacking your way through a retro-futuristic cyberspace. Directional input combos shift the rat between three primary colours, letting it pass through matching firewalls on the way to each exit node. It started as a Global Game Jam 2026 entry that took 1st place at Bangkok Game Dev Hub, and I carried it on to a Steam release as the project lead and the only programmer on the team.',
+      'A grid-based logic puzzle game where you play as a digital rat hacking your way through a retro-futuristic cyberspace. Directional input combos shift the rat between three primary colours, letting it pass through matching firewalls on the way to each exit node. It won 1st place at Global Game Jam 2026 at Bangkok Game Dev Hub, and the team decided to turn it into a commercial project. I lead the project and am its only programmer.',
     image: '/images/projects/anonymized.jpg',
     engine: 'Unity 6',
     technologies: ['Unity 6', 'C#', 'FMOD', 'Steamworks', 'Unity Localization', 'Git'],
@@ -45,7 +45,7 @@ export const projects: Project[] = [
       {
         title: 'Jam prototype to Steam release',
         detail:
-          'Led the team from a 48-hour jam build to a Steam demo and release, owning scope, schedule and every line of gameplay code.',
+          'Took the winning 48-hour jam build into a commercial Steam project, owning scope, schedule and every line of gameplay code.',
       },
       {
         title: 'Colour-shift combo input',

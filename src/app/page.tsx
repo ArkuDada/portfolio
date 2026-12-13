@@ -32,6 +32,10 @@ export default function Home() {
                 programmed solo to custom C++ engines and networked VR
                 multiplayer.
               </p>
+              <p className={styles.pitch}>
+                Master&apos;s student open to internship, co-op and full-time
+                roles from September 2027.
+              </p>
               <div className={styles.actions}>
                 <a href="#projects" className={styles.primaryBtn}>
                   View Projects
