@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Pada Cherdchoothai — Gameplay Programmer & Technical Designer',
     description:
-      'Five shipped games across Unity, Unreal Engine 5, and a custom C++ engine.',
+      'Games across Unity, Unreal Engine 5, and a custom C++ engine, including an award-winning Steam release.',
     type: 'website',
   },
 };

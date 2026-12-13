@@ -38,9 +38,10 @@ export default function About() {
               solutions to complex design problems.
             </p>
             <p>
-              Across five shipped projects I&apos;ve built networked VR
-              multiplayer, a custom C++ engine, AI companions in Unreal Engine
-              5, and the designer tooling that kept those teams fast. I care as
+              I led and solo-programmed Anonymized, a GGJ 2026 winner now on
+              Steam, and I&apos;ve built networked VR multiplayer, a custom C++
+              engine, AI companions in Unreal Engine 5, and the designer
+              tooling that kept those teams fast. I care as
               much about how a system feels to <em>work with</em> as how it
               feels to play.
             </p>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="bg" cx="0.7" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0a0e27"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g fill="#e8eef5" opacity="0.5">
+    <circle cx="90" cy="60" r="1.5"/><circle cx="210" cy="140" r="1"/><circle cx="700" cy="380" r="1.5"/>
+    <circle cx="560" cy="60" r="1"/><circle cx="380" cy="40" r="1.2"/><circle cx="740" cy="200" r="1"/>
+  </g>
+  <line x1="300" y1="250" x2="640" y2="110" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="390" cy="213" r="30" fill="#f97316"/>
+  <rect x="450" y="160" width="52" height="52" rx="10" fill="#22c55e" transform="rotate(-22 476 186)"/>
+  <circle cx="555" cy="146" r="26" fill="#ef4444"/>
+  <ellipse cx="200" cy="120" rx="34" ry="22" fill="#facc15" transform="rotate(30 200 120)" opacity="0.9"/>
+  <path d="M640 280 l40 -20 l-8 32 z" fill="#a78bfa" opacity="0.9"/>
+  <text x="48" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#f8fafc">Skew It Up</text>
+  <text x="48" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#a8b3c1">Zero-G cooking · Unity 6</text>
+</svg>

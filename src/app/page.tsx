@@ -28,8 +28,13 @@ export default function Home() {
               </p>
               <p className={styles.pitch}>
                 I build game systems that feel great to play and tools that feel
-                great to design with — from custom C++ engines to networked
-                VR multiplayer.
+                great to design with — from a Steam puzzle game I led and
+                programmed solo to custom C++ engines and networked VR
+                multiplayer.
+              </p>
+              <p className={styles.pitch}>
+                Master&apos;s student open to internship, co-op and full-time
+                roles from September 2027.
               </p>
               <div className={styles.actions}>
                 <a href="#projects" className={styles.primaryBtn}>
@@ -52,8 +57,8 @@ export default function Home() {
               Projects<span className={styles.titleDot}>.</span>
             </h2>
             <p className={styles.sectionSub}>
-              Five games across Unity, Unreal Engine 5, and a from-scratch C++
-              engine — 2022 to today.
+              Games across Unity, Unreal Engine 5, and a from-scratch C++
+              engine, from game jams to a Steam release.
             </p>
           </Reveal>
           <div className={styles.grid}>
