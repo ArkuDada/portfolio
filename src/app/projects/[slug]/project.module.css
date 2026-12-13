@@ -172,3 +172,14 @@
 .nextProject a:hover {
   color: var(--color-accent);
 }
+
+.videos {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.videoLabel {
+  font-size: 1rem;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+}

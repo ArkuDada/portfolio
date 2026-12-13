@@ -2,6 +2,8 @@ import styles from './YouTubeEmbed.module.css';
 
 interface YouTubeEmbedProps {
   videoId?: string;
+  /** Google Drive file ID. The file must be shared as "anyone with the link". */
+  driveId?: string;
   title: string;
 }
 
@@ -10,8 +12,8 @@ interface YouTubeEmbedProps {
  * otherwise a "trailer coming soon" placeholder that reserves space
  * (no layout shift when the video is added later).
  */
-export default function YouTubeEmbed({ videoId, title }: YouTubeEmbedProps) {
-  if (!videoId) {
+export default function YouTubeEmbed({ videoId, driveId, title }: YouTubeEmbedProps) {
+  if (!videoId && !driveId) {
     return (
       <div className={styles.placeholder} role="note">
         <svg
@@ -35,7 +37,11 @@ export default function YouTubeEmbed({ videoId, title }: YouTubeEmbedProps) {
   return (
     <div className={styles.frame}>
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+        src={
+          driveId
+            ? `https://drive.google.com/file/d/${driveId}/preview`
+            : `https://www.youtube-nocookie.com/embed/${videoId}`
+        }
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen

@@ -130,7 +130,20 @@ export default async function ProjectPage({ params }: Props) {
         <Reveal>
           <section className={styles.section}>
             <h2>Gameplay</h2>
-            <YouTubeEmbed videoId={project.youtubeId} title={`${project.title} gameplay video`} />
+            {project.videos && project.videos.length > 0 ? (
+              <div className={styles.videos}>
+                {project.videos.map((v) => (
+                  <div key={v.driveId}>
+                    {project.videos!.length > 1 && (
+                      <h3 className={styles.videoLabel}>{v.label}</h3>
+                    )}
+                    <YouTubeEmbed driveId={v.driveId} title={`${project.title} ${v.label.toLowerCase()} video`} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <YouTubeEmbed videoId={project.youtubeId} title={`${project.title} gameplay video`} />
+            )}
           </section>
         </Reveal>
 
