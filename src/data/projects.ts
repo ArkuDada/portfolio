@@ -13,6 +13,8 @@ export interface Project {
   achievement?: string;
   /** Private/unlisted YouTube video ID — set when trailer is uploaded */
   youtubeId?: string;
+  /** Videos hosted on Google Drive (Resume_Share > Portfolio Videos), shown in order */
+  videos?: { label: string; driveId: string }[];
   links: {
     label: string;
     url: string;
@@ -122,6 +124,9 @@ export const projects: Project[] = [
     technologies: ['Unity 3D', 'C#', 'Git'],
     roles: ['Gameplay Programmer', 'Technical Designer'],
     team: 'Team Byte.bak',
+    videos: [
+      { label: 'Gameplay', driveId: '1y0WofFzD0jWJ5dFewClcf0hBBjQHSJae' },
+    ],
     links: [{ label: 'Play on itch.io', url: 'https://arkudada.itch.io/wxr' }],
     highlights: [
       {
@@ -158,6 +163,9 @@ export const projects: Project[] = [
     technologies: ['Unity 3D', 'C#', 'Netcode for GameObjects', 'VR', 'GitHub'],
     roles: ['Gameplay Programmer', 'Tools Programmer'],
     team: 'Team Ink inc.',
+    videos: [
+      { label: 'Trailer (work in progress)', driveId: '1ghzZXqvu5ke10inQL2DtPCU1oIMEo4dB' },
+    ],
     links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
     highlights: [
       {
@@ -199,6 +207,9 @@ export const projects: Project[] = [
     technologies: ['Unreal Engine 5', 'C++', 'Blueprints', 'Behavior Trees'],
     roles: ['Gameplay Programmer', 'Technical Director'],
     team: 'Team Haunted Mind',
+    videos: [
+      { label: 'Gameplay', driveId: '11vNVcZ38d2JPzk2zw_h2JH3Xiw5eTb1i' },
+    ],
     links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
     highlights: [
       {
@@ -234,6 +245,10 @@ export const projects: Project[] = [
     engine: 'Custom C++ Engine',
     technologies: ['C++', 'OpenGL', 'Custom Engine', 'IMGUI'],
     roles: ['Gameplay Programmer', 'Producer'],
+    videos: [
+      { label: 'Gameplay', driveId: '1T_Z4SreZjWdYqWKSSeipUckmbIuXawjQ' },
+      { label: 'Showcase', driveId: '1MHM-vvevdollOsD0G1Cmc46JkzyW-BWI' },
+    ],
     links: [{ label: 'Play on itch.io', url: 'https://arkudada.itch.io/wow' }],
     highlights: [
       {
@@ -276,6 +291,10 @@ export const projects: Project[] = [
     roles: ['Gameplay Programmer', 'Producer'],
     teamSize: '12-member team',
     achievement: 'Finalist, Game Talent Showcase Thailand 2022',
+    videos: [
+      { label: 'Gameplay', driveId: '1OXbVpbFus6OXtGdfVOTe7E_lKqkS6DXa' },
+      { label: 'Showcase', driveId: '1vgocyQ8GnfXup9j774uonbyMDElBTRyi' },
+    ],
     links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
     highlights: [
       {
