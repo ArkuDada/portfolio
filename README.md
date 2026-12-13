@@ -25,7 +25,7 @@ The workflow sets `BASE_PATH=/<repo-name>` so the site works at `https://<user>.
 | Placeholder | Replace with |
 |---|---|
 | `public/images/profile.svg` | Real profile photo (square, ≥240px, WebP/JPG) — update path in `src/app/page.tsx` |
-| `public/images/projects/*.svg` | Real game screenshots/key art (16:9, ~1200×675) — update paths in `src/data/projects.ts` |
+| `public/images/projects/skew-it-up.svg` | Real Skew It Up screenshot (16:9, ~1200×675). Other projects use 800×450 JPGs taken from the old Wix site; swap in sharper captures when you have them |
 | `public/resume.pdf` | Real resume PDF |
 | `youtubeId` fields in `src/data/projects.ts` | Unlisted YouTube video IDs (upload gameplay videos as **Unlisted**, not Private — private videos cannot be embedded) |
 | GitHub URL in `src/components/SocialLinks.tsx` | Your actual GitHub profile URL |
