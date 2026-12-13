@@ -43,7 +43,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        title: 'Jam prototype to Steam release',
+        title: 'Game jam winner to commercial release',
         detail:
           'Took the winning 48-hour jam build into a commercial Steam project, owning scope, schedule and every line of gameplay code.',
       },
