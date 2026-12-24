@@ -1,5 +1,5 @@
 .top {
-  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) 0;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
@@ -10,14 +10,9 @@
   margin-bottom: 0.9rem;
 }
 
-.media {
-  grid-column: 1 / -1;
-}
-
 .media video,
 .media img {
   width: 100%;
-  max-width: 72rem;
 }
 
 .section {
@@ -27,11 +22,33 @@
   gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
 }
 
+/* Stays beside a tall stack of pictures instead of leaving a gap under it */
+.text {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+/* No pictures: heading on the left, text where the pictures would be */
+.text:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.text:only-child > h2 {
+  grid-row: 1 / span 9;
+}
+
+.text:only-child > h2 ~ p {
+  grid-column: 2;
+}
+
 .text p {
   max-width: 34rem;
 }
 
-.text h2 + p,
+.text:not(:only-child) h2 + p,
 .text p + p {
   margin-top: 1rem;
 }
@@ -57,6 +74,20 @@
   .top,
   .section {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top {
+    padding-bottom: 0;
+  }
+
+  .text,
+  .text:only-child {
+    position: static;
+    display: block;
+  }
+
+  .text:only-child h2 + p {
+    margin-top: 1rem;
   }
 
   .media {

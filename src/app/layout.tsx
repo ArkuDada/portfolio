@@ -20,13 +20,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before anything is drawn, so night mode never flashes white. First visit follows the device.
+const setTheme = `var t;try{t=localStorage.getItem('theme')}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
+      </head>
       <body>
         <Header />
         {children}

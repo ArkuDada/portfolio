@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 export interface Figure {
   /** File name inside public/images/projects */
   src: string;
@@ -31,6 +33,9 @@ export interface Project {
   /** Public or unlisted YouTube video ID of a longer gameplay video */
   youtubeId?: string;
 }
+
+/** Style for an element with the class `in-colour` */
+export const inColour = ({ color, ink }: Project) => ({ '--game': color, '--game-ink': ink }) as CSSProperties;
 
 export const projects: Project[] = [
   {

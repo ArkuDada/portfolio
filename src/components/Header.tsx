@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import ThemeButton from './ThemeButton';
 import styles from './Header.module.css';
 
 const links = [
@@ -29,6 +30,7 @@ export default function Header() {
           </Link>
         ))}
       </nav>
+      <ThemeButton className={styles.theme} />
     </header>
   );
 }

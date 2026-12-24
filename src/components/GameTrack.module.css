@@ -7,7 +7,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0 var(--gutter);
-  background: #fff;
+  background: var(--page);
   color: var(--ink);
 }
 
@@ -20,7 +20,7 @@
   width: var(--tile);
   height: var(--tile);
   background: #dcddff;
-  border: 1px solid #04167f;
+  border: 1px solid var(--tile-line);
 }
 
 .track a:hover {

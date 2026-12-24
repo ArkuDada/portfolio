@@ -3,7 +3,7 @@ import Entrances from '@/components/Entrances';
 import GameTrack from '@/components/GameTrack';
 import ProjectImage from '@/components/ProjectImage';
 import SocialLinks from '@/components/SocialLinks';
-import { projects } from '@/data/projects';
+import { inColour, projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
 import styles from './page.module.css';
 
@@ -50,8 +50,8 @@ export default function Home() {
             key={project.slug}
             id={project.slug}
             data-enter={project.slug}
-            className={styles.game}
-            style={{ background: project.color, color: project.ink }}
+            className={`in-colour ${styles.game}`}
+            style={inColour(project)}
           >
             {/* The heading links to the same page, so keyboards and screen readers skip this one */}
             <Link href={href} className={styles.still} tabIndex={-1} aria-hidden="true">

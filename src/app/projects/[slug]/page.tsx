@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Entrances from '@/components/Entrances';
 import ProjectImage from '@/components/ProjectImage';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
-import { getProject, projects } from '@/data/projects';
+import { getProject, inColour, projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
 import styles from './project.module.css';
 
@@ -37,12 +37,10 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main>
       <Entrances />
-      <div className={styles.top} style={{ background: project.color, color: project.ink }}>
-        <div className={styles.title}>
+      <div className={`in-colour ${styles.top}`} style={inColour(project)}>
+        <div className={styles.facts}>
           <h1>{project.title}</h1>
           <p>{project.year}</p>
-        </div>
-        <div className={styles.facts}>
           <p>{project.summary}</p>
           <p>{project.credit}</p>
           {project.award && <p>{project.award}</p>}
@@ -120,8 +118,8 @@ export default async function ProjectPage({ params }: Props) {
 
       <Link
         href={`/projects/${next.slug}/`}
-        className={styles.next}
-        style={{ background: next.color, color: next.ink }}
+        className={`in-colour ${styles.next}`}
+        style={inColour(next)}
       >
         Next: {next.title}
       </Link>

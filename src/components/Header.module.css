@@ -22,6 +22,27 @@
   text-decoration: underline;
 }
 
+.theme {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .name {
   margin-right: auto;
+}
+
+/* Phones: name and theme switch on the first row, links on the second */
+@media (max-width: 640px) {
+  .header nav {
+    order: 1;
+  }
 }

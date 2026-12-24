@@ -1,9 +1,40 @@
 /* Plain white page; the colour comes from the games (see `color` in data/projects.ts).
    Lucida is the heading face of the original padaccth.com. */
 :root {
+  --page: #fff;
   --ink: #141414;
   --red: #d81e1e;
+  --tile-line: #04167f;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+/* Big screens get bigger everything, not more empty space: 16px up to 1280 wide, 20px at 1920 */
+html {
+  font-size: max(100%, 50% + 0.625vw);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #121316;
+  --ink: #e9e9ec;
+  --red: #ff6257;
+  --tile-line: #8e97ea;
+}
+
+[data-theme='dark'] .day-only,
+:root:not([data-theme='dark']) .night-only {
+  display: none;
+}
+
+/* A block in a game's own colour, set with --game and --game-ink; darker at night */
+.in-colour {
+  background: var(--game);
+  color: var(--game-ink);
+}
+
+[data-theme='dark'] .in-colour {
+  background: color-mix(in srgb, var(--game) 40%, var(--page));
+  color: #fff;
 }
 
 * {
@@ -13,7 +44,7 @@
 }
 
 body {
-  background: #fff;
+  background: var(--page);
   color: var(--ink);
   font: 1rem/1.65 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', sans-serif;
 }
