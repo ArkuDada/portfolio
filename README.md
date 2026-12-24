@@ -20,13 +20,11 @@ npm run build    # static export to ./out
 
 The workflow sets `BASE_PATH=/<repo-name>` so the site works at `https://<user>.github.io/<repo-name>`. If you use a **custom domain** or a `<user>.github.io` root repo, delete the `BASE_PATH` env block from the workflow.
 
-## Before launch
-
-- `public/resume.pdf` is still a placeholder, so no page links to it. Replace it, then link it from `src/app/about/page.tsx`.
-
 ## Content lives in one place
 
 All project text, links, colours and pictures are in [`src/data/projects.ts`](src/data/projects.ts). Adding a game = adding one object to that array; the home page, project page and static export pick it up.
+
+The résumé on the About page is `public/resume.pdf`; replace that file to update it.
 
 Pictures go in `public/images/projects`, videos in `public/videos`. The home page also plays a short silent loop per game from `public/videos/clips/<slug>.mp4`.
 

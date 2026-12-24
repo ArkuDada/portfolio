@@ -30,6 +30,9 @@ export default function About() {
           In my spare time I look for new board games to add to my collection and
           host board game nights with my friends.
         </p>
+        <p>
+          <a href={asset('/resume.pdf')}>My résumé (PDF)</a>
+        </p>
       </div>
       <div className={styles.photos}>
         <figure>
