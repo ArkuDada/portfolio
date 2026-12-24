@@ -56,24 +56,22 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           )}
         </div>
-        {(project.video || project.still) && (
-          <div className={styles.media}>
-            {project.video ? (
-              <video
-                controls
-                playsInline
-                preload="none"
-                width={1280}
-                height={720}
-                poster={asset(`/images/projects/${project.slug}-title.jpg`)}
-                src={asset(`/videos/${project.slug}.mp4`)}
-                aria-label={`${project.title} video`}
-              />
-            ) : (
-              <ProjectImage figure={project.still!} eager />
-            )}
-          </div>
-        )}
+        <div className={styles.media}>
+          {project.video ? (
+            <video
+              controls
+              playsInline
+              preload="none"
+              width={1280}
+              height={720}
+              poster={asset(`/images/projects/${project.slug}-title.jpg`)}
+              src={asset(`/videos/${project.slug}.mp4`)}
+              aria-label={`${project.title} video`}
+            />
+          ) : (
+            <ProjectImage figure={project.still} eager />
+          )}
+        </div>
       </div>
 
       {project.sections.map((section, i) => (

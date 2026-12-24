@@ -19,8 +19,7 @@ export interface Project {
   /** Background taken from the game's own art, and a text colour that is readable on it */
   color: string;
   ink: string;
-  /** Leave out until there is real footage; the home page then sets the title large instead */
-  still?: Figure;
+  still: Figure;
   /** Has public/videos/<slug>.mp4, with <slug>-title.jpg as its poster */
   video?: boolean;
   /** Heading of a second video, public/videos/<slug>-2.mp4 with <slug>-2.jpg as its poster */
@@ -93,8 +92,10 @@ export const projects: Project[] = [
     summary:
       'You run a kitchen in space with no gravity. Cook and slice floating ingredients with a laser, put them on a skewer and serve them to alien customers.',
     credit: 'Lead Gameplay Programmer on a team of six. Unity 6. Made at the Centre for Digital Media.',
-    color: '#b3261e',
+    color: '#ab631b',
     ink: '#ffffff',
+    still: { src: 'skew-it-up.jpg', width: 1280, height: 720, alt: 'A full skewer and a laser held up in a space kitchen, with an orange pill-shaped alien customer watching' },
+    video: true,
     more: 'How I built it',
     links: [],
     sections: [
@@ -103,12 +104,14 @@ export const projects: Project[] = [
           'Ingredients drift out of a portal. If the kitchen gets too full, the airlock opens and everything gets sucked into space.',
           'We tried VR and a few other ways to control it before settling on PC with keyboard, mouse or gamepad.',
         ],
+        figures: [{ src: 'skew-it-up-airlock.jpg', width: 1280, height: 720, alt: 'The kitchen wall has slid open onto black space, with fish, meat and a customer floating in front of it', caption: 'The airlock opening' }],
       },
       {
         heading: 'Laser and skewer',
         text: [
           'I built the laser, which can cook, cut or spray water, and the arm that holds the skewer. Hits have a short freeze, a flash, some squash and stretch, and a screen shake that doesn’t move your aim.',
         ],
+        figures: [{ src: 'skew-it-up-laser.jpg', width: 1280, height: 720, alt: 'An orange laser cooks a floating ingredient while a half-full skewer is held up on the left', caption: 'The laser in cook mode' }],
       },
       {
         heading: 'Ingredients without code',

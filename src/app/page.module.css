@@ -78,24 +78,6 @@
   margin: 0.9rem 0;
 }
 
-/* No footage yet: the title takes the picture's place */
-.textOnly {
-  position: relative;
-}
-
-.textOnly .text {
-  grid-column: 1 / -1;
-  padding: 3.5rem var(--gutter) 3.5rem calc(62% + clamp(1.25rem, 3vw, 3rem));
-}
-
-.textOnly .text h2 {
-  position: absolute;
-  left: var(--gutter);
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: clamp(2.5rem, 8vw, 7.5rem);
-}
-
 @media (max-width: 800px) {
   .intro,
   .game {
@@ -112,14 +94,5 @@
 
   .text {
     padding: 1.5rem var(--gutter) 2.25rem;
-  }
-
-  .textOnly .text {
-    padding: 1.5rem var(--gutter) 2.25rem;
-  }
-
-  .textOnly .text h2 {
-    position: static;
-    transform: none;
   }
 }

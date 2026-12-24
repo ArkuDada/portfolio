@@ -14,10 +14,6 @@
   grid-column: 1 / -1;
 }
 
-.facts:last-child {
-  padding-bottom: 2rem;
-}
-
 .media video,
 .media img {
   width: 100%;

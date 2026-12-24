@@ -23,6 +23,11 @@
     animation-timing-function: steps(3);
   }
 
+  /* The airlock doors slide open */
+  [data-enter='skew-it-up'][data-state='entering'] > :first-child {
+    animation-name: airlock;
+  }
+
   /* A bubble floats up and pops */
   [data-enter='wxr'][data-state='entering'] > :first-child {
     animation-name: bubble;
@@ -59,6 +64,15 @@
   }
   100% {
     clip-path: polygon(0 0, 100% 0, 100% 20%, 100% 20%, 100% 40%, 100% 40%, 100% 60%, 100% 60%, 100% 80%, 100% 80%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes airlock {
+  0% {
+    clip-path: inset(0 50%);
+  }
+  100% {
+    clip-path: inset(0);
   }
 }
 
