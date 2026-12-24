@@ -5,7 +5,7 @@ import styles from './about.module.css';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Pada “Da” Cherdchoothai studied Computer Science and Game Design at DigiPen Institute of Technology.',
+    'Pada “Da” Cherdchoothai is a Master of Digital Media student in Vancouver and a DigiPen graduate in Computer Science and Game Design.',
 };
 
 export default function About() {
@@ -18,8 +18,15 @@ export default function About() {
           practical, creative solutions to complex design problems.
         </p>
         <p>
-          I have a BS in Computer Science and Game Design from DigiPen Institute
-          of Technology, class of April 2025.
+          I live in Vancouver, where I&apos;m doing a Master of Digital Media at
+          the Centre for Digital Media. Before that I finished two degrees in
+          2025: a BS in Computer Science and Game Design at DigiPen Institute of
+          Technology, and a BS in Creative Technology and Game Engineering at
+          King Mongkut&apos;s University of Technology Thonburi.
+        </p>
+        <p>
+          I&apos;m available for co-op, internship or full-time roles from
+          September 2027.
         </p>
         <p>
           Most of my games are made in Unity with C#. Unpuzzled Business is

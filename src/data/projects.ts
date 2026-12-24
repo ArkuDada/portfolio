@@ -37,7 +37,7 @@ export const projects: Project[] = [
     year: '2026',
     summary:
       'You play a digital rat hacking its way through a retro-futuristic computer. Certain arrow-key combos turn the rat red, blue or yellow, and each colour gets you through the firewalls that match.',
-    credit: 'Producer and Lead Programmer. Unity 6.',
+    credit: 'Project Lead and Sole Programmer. Unity 6.',
     award: 'First Place, Global Game Jam 2026 at Game Dev Hub Bangkok. Finalist, Thailand Rising Star Awards 2026.',
     color: '#04167f',
     ink: '#ffffff',
@@ -65,12 +65,12 @@ export const projects: Project[] = [
         heading: 'From jam to Steam',
         text: [
           'It started at Global Game Jam 2026, where our team, Serious Rodents, won first place at the Bangkok site. We kept going, and the full game came out on Steam on 30 October 2026.',
-          'Along the way it was a finalist at the Thailand Rising Star Awards and in Rising Tide 4, and had a booth at Thailand Game Festival 2026.',
+          'Along the way it was a finalist at the Thailand Rising Star Awards and in Rising Tide 4, and had a booth at Thai Game Festival 2026.',
         ],
         figures: [
           { src: 'anonymized-ggj.jpg', width: 800, height: 450, alt: 'Four people holding a large first place cheque', caption: 'Global Game Jam 2026, Game Dev Hub, Bangkok' },
           { src: 'anonymized-rising-star.jpg', width: 1600, height: 1200, alt: 'Da on stage beside a large screen showing an Anonymized level, seen from the audience', caption: 'On stage at the Rising Star Awards' },
-          { src: 'anonymized-tgf.jpg', width: 726, height: 408, alt: 'Four people standing at the Anonymized booth', caption: 'Our booth at Thailand Game Festival' },
+          { src: 'anonymized-tgf.jpg', width: 726, height: 408, alt: 'Four people standing at the Anonymized booth', caption: 'Our booth at Thai Game Festival' },
           { src: 'anonymized-interview.jpg', width: 1200, height: 718, alt: 'Da speaking into a microphone in front of the Anonymized banner', caption: 'Talking about the game at our booth' },
         ],
       },
@@ -101,10 +101,10 @@ export const projects: Project[] = [
   {
     slug: 'jj',
     title: 'Jiggly Jam',
-    year: '2025',
+    year: '2024',
     summary:
       'One player in VR is the Dungeon Master. The other four, on PC, fight their way to the centre of the dungeon to take them down.',
-    credit: 'Gameplay and Tools Programmer. Unity. Made with Team Ink inc.',
+    credit: 'VR and Tool Programmer. Unity. Made with Team Ink inc.',
     color: '#f0cf45',
     ink: '#141414',
     still: { src: 'jj.jpg', width: 1280, height: 720, alt: 'The VR player looks down into the dungeon while holding a hand of spell cards' },
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     year: '2024',
     summary:
       'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
-    credit: 'Gameplay Programmer and Technical Director. Unreal Engine 5. Made with Team Haunted Mind.',
+    credit: 'Technical Director. Unreal Engine 5. Made with Team Haunted Mind.',
     color: '#3b1d0e',
     ink: '#ffffff',
     still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     title: "Will O' Witch",
     year: '2023',
     summary: 'A turn-based duel between witches, running on a custom C++ engine built on OpenGL.',
-    credit: 'Gameplay Programmer and Producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
+    credit: 'Lead Programmer and Producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
     color: '#53b5bd',
     ink: '#0b1416',
     still: { src: 'wow.jpg', width: 1190, height: 670, alt: 'A fire witch casting a pillar of flame at her opponent' },
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     title: 'Bumpboon',
     year: '2022',
     summary: 'A roguelike where you are a monkey and you attack by playing pinball.',
-    credit: 'Gameplay Programmer and Producer on a team of 12. Unity.',
+    credit: 'Lead Programmer and Producer on a team of 12. Unity.',
     award: 'Finalist, Game Talent Showcase 2022, Thailand.',
     color: '#ffa92e',
     ink: '#1c1206',
