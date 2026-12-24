@@ -5,16 +5,16 @@ import './globals.css';
 import './motion.css';
 
 const description =
-  'Games by Pada “Da” Cherdchoothai, gameplay programmer and technical designer. Unity, Unreal Engine 5 and custom C++.';
+  'Games by Pada “Da” Cherdchoothai, Gameplay Programmer and Technical Designer. Unity, Unreal Engine 5 and custom C++.';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Pada Cherdchoothai, gameplay programmer and technical designer',
+    default: 'Pada Cherdchoothai, Gameplay Programmer and Technical Designer',
     template: '%s | Pada Cherdchoothai',
   },
   description,
   openGraph: {
-    title: 'Pada Cherdchoothai, gameplay programmer and technical designer',
+    title: 'Pada Cherdchoothai, Gameplay Programmer and Technical Designer',
     description,
     type: 'website',
   },

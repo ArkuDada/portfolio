@@ -36,9 +36,9 @@ export const projects: Project[] = [
     title: 'Anonymized',
     year: '2026',
     summary:
-      'You play a digital rat hacking its way through a retro-futuristic computer. Some arrow-key combos turn the rat red, blue or yellow, and each colour gets you through the firewalls that match.',
-    credit: 'Producer and lead programmer. Unity 6.',
-    award: 'First place, Global Game Jam 2026 at Game Dev Hub Bangkok. Finalist, Thailand Rising Star Awards 2026.',
+      'You play a digital rat hacking its way through a retro-futuristic computer. Certain arrow-key combos turn the rat red, blue or yellow, and each colour gets you through the firewalls that match.',
+    credit: 'Producer and Lead Programmer. Unity 6.',
+    award: 'First Place, Global Game Jam 2026 at Game Dev Hub Bangkok. Finalist, Thailand Rising Star Awards 2026.',
     color: '#04167f',
     ink: '#ffffff',
     still: { src: 'anonymized.jpg', width: 1600, height: 900, alt: 'The rat, coloured blue, on a grid of red, blue and yellow firewalls, with the three arrow combos listed on the right' },
@@ -53,12 +53,12 @@ export const projects: Project[] = [
       {
         text: [
           'Anonymized is a logic puzzle on a grid. Your moves are also your input: press the right run of arrows and the rat changes colour, which lets it walk through firewalls of that colour. Getting to the exit means planning a route that spells out the combos you need.',
-          'Later on the colours mix, and there are more layers of cyberspace to dig through, each with its own look and rules. The full game has over 100 puzzles.',
+          'Later levels mix the colours, add new kinds of tiles and move to other parts of cyberspace. The full game has over 100 puzzles.',
         ],
         figures: [
           { src: 'anonymized-start.jpg', width: 1600, height: 900, alt: 'The Professor asks the rat to bring the Source Cheese; three steps right lead through a red firewall', caption: 'The first level: move right enough times and you turn red' },
           { src: 'anonymized-mixing.jpg', width: 1600, height: 900, alt: 'A purple rat on a grid with purple, green, blue and yellow firewalls', caption: 'Mixed colours' },
-          { src: 'anonymized-layer.jpg', width: 1600, height: 900, alt: 'A blue rat in a green level with pipes and rows of small gates', caption: 'A later layer' },
+          { src: 'anonymized-later.jpg', width: 1600, height: 904, alt: 'Four later levels: a blue one with arrow tiles, a green one with pipes, a purple one, and a message from the Glitch Rat', caption: 'Later levels' },
         ],
       },
       {
@@ -69,8 +69,9 @@ export const projects: Project[] = [
         ],
         figures: [
           { src: 'anonymized-ggj.jpg', width: 800, height: 450, alt: 'Four people holding a large first place cheque', caption: 'Global Game Jam 2026, Game Dev Hub, Bangkok' },
-          { src: 'anonymized-rising-star.jpg', width: 726, height: 408, alt: 'A presenter on stage beside a large screen showing an Anonymized level', caption: 'On stage at the Rising Star Awards' },
+          { src: 'anonymized-rising-star.jpg', width: 1600, height: 1200, alt: 'Da on stage beside a large screen showing an Anonymized level, seen from the audience', caption: 'On stage at the Rising Star Awards' },
           { src: 'anonymized-tgf.jpg', width: 726, height: 408, alt: 'Four people standing at the Anonymized booth', caption: 'Our booth at Thailand Game Festival' },
+          { src: 'anonymized-interview.jpg', width: 1200, height: 718, alt: 'Da speaking into a microphone in front of the Anonymized banner', caption: 'Talking about the game at our booth' },
         ],
       },
     ],
@@ -81,7 +82,7 @@ export const projects: Project[] = [
     year: '2025',
     summary:
       'Fly a UFO over a field and bubble up cows, chickens and wheat to fill the recipe before the clock runs out.',
-    credit: 'Gameplay programmer and technical designer. Unity. Made with Team Byte.bak for Global Game Jam 2025; the theme was “Bubble”.',
+    credit: 'Gameplay Programmer and Technical Designer. Unity. Made with Team Byte.bak for Global Game Jam 2025; the theme was “Bubble”.',
     color: '#0e6b50',
     ink: '#ffffff',
     still: { src: 'wxr.jpg', width: 1280, height: 720, alt: 'A UFO over a green field with animals, crates and falling meteors, framed like an arcade cabinet' },
@@ -102,8 +103,8 @@ export const projects: Project[] = [
     title: 'Jiggly Jam',
     year: '2025',
     summary:
-      'One player in VR is the dungeon master. The other four, on PC, fight their way to the centre of the dungeon to take them down.',
-    credit: 'Gameplay and tools programmer. Unity. Made with Team Ink inc.',
+      'One player in VR is the Dungeon Master. The other four, on PC, fight their way to the centre of the dungeon to take them down.',
+    credit: 'Gameplay and Tools Programmer. Unity. Made with Team Ink inc.',
     color: '#f0cf45',
     ink: '#141414',
     still: { src: 'jj.jpg', width: 1280, height: 720, alt: 'The VR player looks down into the dungeon while holding a hand of spell cards' },
@@ -113,7 +114,7 @@ export const projects: Project[] = [
     sections: [
       {
         text: [
-          'I wrote the systems that keep the VR player and the PC players in sync, using Unity’s Netcode for GameObjects, and the VR input and interactions for the dungeon master.',
+          'I wrote the systems that keep the VR player and the PC players in sync, using Unity’s Netcode for GameObjects, and the VR input and interactions for the Dungeon Master.',
           'I also built editor tools. The designers had a lot of spells to add and balance, so I gave them windows inside Unity to do it in.',
         ],
       },
@@ -139,7 +140,7 @@ export const projects: Project[] = [
     year: '2024',
     summary:
       'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
-    credit: 'Gameplay programmer and technical director. Unreal Engine 5. Made with Team Haunted Mind.',
+    credit: 'Gameplay Programmer and Technical Director. Unreal Engine 5. Made with Team Haunted Mind.',
     color: '#3b1d0e',
     ink: '#ffffff',
     still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
@@ -151,10 +152,10 @@ export const projects: Project[] = [
       {
         heading: 'Ghostie',
         text: [
-          'Ghostie runs on an Unreal behavior tree. It wanders the room and drifts towards things that matter, so it can point you at a puzzle without giving the answer away. You can also call it back, have it possess things, and pet it.',
+          'Ghostie runs on an Unreal Behavior Tree. It wanders the room and drifts towards things that matter, so it can point you at a puzzle without giving the answer away. You can also call it back, have it possess things, and pet it.',
         ],
         figures: [
-          { src: 'unpuzzled-tree.jpg', width: 920, height: 560, alt: 'Part of the ghost behavior tree in Unreal', caption: 'Part of Ghostie’s behavior tree' },
+          { src: 'unpuzzled-tree.jpg', width: 920, height: 560, alt: 'Part of the ghost’s Behavior Tree in Unreal', caption: 'Part of Ghostie’s Behavior Tree' },
           { src: 'unpuzzled-spheres.jpg', width: 1280, height: 720, alt: 'A grey room with large red spheres around the desk', caption: 'Ghostie can’t go through the red spheres' },
         ],
       },
@@ -172,7 +173,7 @@ export const projects: Project[] = [
     title: "Will O' Witch",
     year: '2023',
     summary: 'A turn-based duel between witches, running on a custom C++ engine built on OpenGL.',
-    credit: 'Gameplay programmer and producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
+    credit: 'Gameplay Programmer and Producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
     color: '#53b5bd',
     ink: '#0b1416',
     still: { src: 'wow.jpg', width: 1190, height: 670, alt: 'A fire witch casting a pillar of flame at her opponent' },
@@ -201,7 +202,7 @@ export const projects: Project[] = [
     title: 'Bumpboon',
     year: '2022',
     summary: 'A roguelike where you are a monkey and you attack by playing pinball.',
-    credit: 'Gameplay programmer and producer on a team of 12. Unity.',
+    credit: 'Gameplay Programmer and Producer on a team of 12. Unity.',
     award: 'Finalist, Game Talent Showcase 2022, Thailand.',
     color: '#ffa92e',
     ink: '#1c1206',
@@ -220,7 +221,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Running the team',
-        text: ['There were 12 of us: programmers, designers, artists and audio. As producer I handed out the work, and I set up how art and sound got into the game.'],
+        text: ['There were 12 of us: programmers, designers, artists and audio. As Producer I handed out the work, and I set up how art and sound got into the game.'],
         figures: [{ src: 'bumpboon-team.jpg', width: 350, height: 347, alt: 'Five people in monkey onesies in front of the Game Talent Showcase sign', caption: 'Game Talent Showcase 2022. Yes, we dressed up.' }],
       },
     ],

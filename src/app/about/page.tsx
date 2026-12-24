@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import ProjectImage from '@/components/ProjectImage';
+import { asset } from '@/lib/asset';
 import styles from './about.module.css';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Pada “Da” Cherdchoothai studied computer science and game design at DigiPen Institute of Technology.',
+    'Pada “Da” Cherdchoothai studied Computer Science and Game Design at DigiPen Institute of Technology.',
 };
 
 export default function About() {
@@ -31,18 +31,28 @@ export default function About() {
           host board game nights with my friends.
         </p>
       </div>
-      <figure>
-        <ProjectImage
-          eager
-          figure={{
-            src: 'anonymized-tgf.jpg',
-            width: 726,
-            height: 408,
-            alt: 'Four people standing at the Anonymized booth',
-          }}
-        />
-        <figcaption>The Anonymized team at Thailand Game Festival 2026</figcaption>
-      </figure>
+      <div className={styles.photos}>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset('/images/da-digipen.jpg')}
+            alt="Da in a graduation gown holding a diploma, next to a red wall that says DigiPen, home of the Dragons"
+            width={1200}
+            height={1500}
+          />
+          <figcaption>Graduating from DigiPen, 2025</figcaption>
+        </figure>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset('/images/da-stage.jpg')}
+            alt="Da on stage with a microphone, next to a big screen showing the blue rat from Anonymized"
+            width={1200}
+            height={1500}
+          />
+          <figcaption>Presenting Anonymized at the Rising Star Awards, 2026</figcaption>
+        </figure>
+      </div>
     </main>
   );
 }

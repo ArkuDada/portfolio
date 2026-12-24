@@ -23,7 +23,7 @@ export default function Home() {
             Hello, I&apos;m <span className={styles.da}>Da</span>.
           </h1>
           <p>
-            I&apos;m a gameplay programmer and technical designer. I write game
+            I&apos;m a Gameplay Programmer and Technical Designer. I write game
             code, and I build the tools that let designers change things without
             touching it.
           </p>
