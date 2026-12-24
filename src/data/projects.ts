@@ -19,9 +19,12 @@ export interface Project {
   /** Background taken from the game's own art, and a text colour that is readable on it */
   color: string;
   ink: string;
-  still: Figure;
+  /** Leave out until there is real footage; the home page then sets the title large instead */
+  still?: Figure;
   /** Has public/videos/<slug>.mp4, with <slug>-title.jpg as its poster */
   video?: boolean;
+  /** Heading of a second video, public/videos/<slug>-2.mp4 with <slug>-2.jpg as its poster */
+  secondVideo?: string;
   /** Label of the link to the project page */
   more: string;
   links: { label: string; url: string }[];
@@ -62,6 +65,13 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: 'What I built',
+        text: [
+          'I wrote all of the code: the combo input that changes the rat’s colour, the tiles, the level flow, a boss fight with several phases and the cutscenes.',
+          'I also added the Steam achievements, saves and FMOD audio, and an editor tool that pulls translations from a spreadsheet. New versions build and upload to Steam on their own, and 458 automated tests check that nothing broke.',
+        ],
+      },
+      {
         heading: 'From jam to Steam',
         text: [
           'It started at Global Game Jam 2026, where our team, Serious Rodents, won first place at the Bangkok site. We kept going, and the full game came out on Steam on 30 October 2026.',
@@ -73,6 +83,43 @@ export const projects: Project[] = [
           { src: 'anonymized-tgf.jpg', width: 726, height: 408, alt: 'Four people standing at the Anonymized booth', caption: 'Our booth at Thai Game Festival' },
           { src: 'anonymized-interview.jpg', width: 1200, height: 718, alt: 'Da speaking into a microphone in front of the Anonymized banner', caption: 'Talking about the game at our booth' },
         ],
+      },
+    ],
+  },
+  {
+    slug: 'skew-it-up',
+    title: 'Skew It Up',
+    year: '2026',
+    summary:
+      'You run a kitchen in space with no gravity. Cook and slice floating ingredients with a laser, put them on a skewer and serve them to alien customers.',
+    credit: 'Lead Gameplay Programmer on a team of six. Unity 6. Made at the Centre for Digital Media.',
+    color: '#b3261e',
+    ink: '#ffffff',
+    more: 'How I built it',
+    links: [],
+    sections: [
+      {
+        text: [
+          'Ingredients drift out of a portal. If the kitchen gets too full, the airlock opens and everything gets sucked into space.',
+          'We tried VR and a few other ways to control it before settling on PC with keyboard, mouse or gamepad.',
+        ],
+      },
+      {
+        heading: 'Laser and skewer',
+        text: [
+          'I built the laser, which can cook, cut or spray water, and the arm that holds the skewer. Hits have a short freeze, a flash, some squash and stretch, and a screen shake that doesn’t move your aim.',
+        ],
+      },
+      {
+        heading: 'Ingredients without code',
+        text: [
+          'Each ingredient reaction is a small data file with a trigger and an effect, and one system runs all of them. Designers can set up a new ingredient in the Unity Inspector.',
+          'Scoring, health, combos and the day cycle are kept apart from the rest of the game, so they can be tested on their own. I wrote 284 automated tests.',
+        ],
+      },
+      {
+        heading: 'Controls',
+        text: ['You can play the whole game on a gamepad and swap which hand holds which tool. The colours that show how cooked something is stay readable for colour-blind players.'],
       },
     ],
   },
@@ -109,6 +156,7 @@ export const projects: Project[] = [
     ink: '#141414',
     still: { src: 'jj.jpg', width: 1280, height: 720, alt: 'The VR player looks down into the dungeon while holding a hand of spell cards' },
     video: true,
+    secondVideo: 'Trailer (work in progress)',
     more: 'The spell tools I built',
     links: [],
     sections: [
@@ -178,6 +226,7 @@ export const projects: Project[] = [
     ink: '#0b1416',
     still: { src: 'wow.jpg', width: 1190, height: 670, alt: 'A fire witch casting a pillar of flame at her opponent' },
     video: true,
+    secondVideo: 'Gameplay',
     more: 'How the spells work',
     links: [{ label: 'Play it on itch.io', url: 'https://arkudada.itch.io/wow' }],
     sections: [
@@ -208,6 +257,7 @@ export const projects: Project[] = [
     ink: '#1c1206',
     still: { src: 'bumpboon.jpg', width: 1280, height: 672, alt: 'The monkey fights a toucan above a pinball table' },
     video: true,
+    secondVideo: 'Gameplay',
     more: 'Making pinball into combat',
     links: [{ label: 'Source on GitLab', url: 'https://gitlab.com/ArkuDada/bumpboon' }],
     sections: [

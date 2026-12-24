@@ -56,22 +56,24 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           )}
         </div>
-        <div className={styles.media}>
-          {project.video ? (
-            <video
-              controls
-              playsInline
-              preload="none"
-              width={1280}
-              height={720}
-              poster={asset(`/images/projects/${project.slug}-title.jpg`)}
-              src={asset(`/videos/${project.slug}.mp4`)}
-              aria-label={`${project.title} video`}
-            />
-          ) : (
-            <ProjectImage figure={project.still} eager />
-          )}
-        </div>
+        {(project.video || project.still) && (
+          <div className={styles.media}>
+            {project.video ? (
+              <video
+                controls
+                playsInline
+                preload="none"
+                width={1280}
+                height={720}
+                poster={asset(`/images/projects/${project.slug}-title.jpg`)}
+                src={asset(`/videos/${project.slug}.mp4`)}
+                aria-label={`${project.title} video`}
+              />
+            ) : (
+              <ProjectImage figure={project.still!} eager />
+            )}
+          </div>
+        )}
       </div>
 
       {project.sections.map((section, i) => (
@@ -94,6 +96,22 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </section>
       ))}
+
+      {project.secondVideo && (
+        <section className={styles.section}>
+          <h2>{project.secondVideo}</h2>
+          <video
+            controls
+            playsInline
+            preload="none"
+            width={1280}
+            height={720}
+            poster={asset(`/images/projects/${project.slug}-2.jpg`)}
+            src={asset(`/videos/${project.slug}-2.mp4`)}
+            aria-label={`${project.title}: ${project.secondVideo}`}
+          />
+        </section>
+      )}
 
       {project.youtubeId && (
         <section className={styles.section}>

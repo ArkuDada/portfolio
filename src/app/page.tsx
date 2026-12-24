@@ -49,15 +49,17 @@ export default function Home() {
           <article
             key={project.slug}
             id={project.slug}
-            data-enter={project.slug}
-            className={styles.game}
+            data-enter={project.still && project.slug}
+            className={project.still ? styles.game : `${styles.game} ${styles.textOnly}`}
             style={{ background: project.color, color: project.ink }}
           >
             {/* The heading links to the same page, so keyboards and screen readers skip this one */}
-            <Link href={href} className={styles.still} tabIndex={-1} aria-hidden="true">
-              <ProjectImage figure={project.still} eager={i === 0} />
-              <video data-clip muted loop playsInline preload="none" src={asset(`/videos/clips/${project.slug}.mp4`)} />
-            </Link>
+            {project.still && (
+              <Link href={href} className={styles.still} tabIndex={-1} aria-hidden="true">
+                <ProjectImage figure={project.still} eager={i === 0} />
+                <video data-clip muted loop playsInline preload="none" src={asset(`/videos/clips/${project.slug}.mp4`)} />
+              </Link>
+            )}
             <div className={styles.text}>
               <h2>
                 <Link href={href}>{project.title}</Link> <span>{project.year}</span>
