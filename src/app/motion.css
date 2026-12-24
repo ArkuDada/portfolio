@@ -1,0 +1,125 @@
+/* Each game's picture arrives the way that game plays. data-enter holds the project slug;
+   components/Entrances.tsx sets data-state. Only the first child, the picture, moves; the text stays still. */
+[data-enter] {
+  overflow: clip;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-state='waiting'] > :first-child {
+    visibility: hidden;
+  }
+
+  [data-state='entering'] > :first-child {
+    animation: 0.45s ease-out backwards;
+  }
+
+  /* Tiles filling in, one grid step at a time */
+  [data-enter='anonymized'][data-state='entering'] > :first-child {
+    animation-name: tiles;
+    animation-timing-function: steps(3);
+  }
+
+  /* A bubble floats up and pops */
+  [data-enter='wxr'][data-state='entering'] > :first-child {
+    animation-name: bubble;
+  }
+
+  /* The VR player's hand comes down */
+  [data-enter='jj'][data-state='entering'] > :first-child {
+    animation-name: slam;
+  }
+
+  /* A torch looks around the room before the lights come on */
+  [data-enter='unpuzzled'][data-state='entering'] > :first-child {
+    animation-name: torch;
+    animation-duration: 0.7s;
+  }
+
+  /* A spell crosses the screen */
+  [data-enter='wow'][data-state='entering'] > :first-child {
+    animation-name: beam;
+  }
+
+  /* Bounces once, like the ball */
+  [data-enter='bumpboon'][data-state='entering'] > :first-child {
+    animation-name: bounce;
+  }
+}
+
+@keyframes tiles {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 20%, 0 20%, 0 40%, 0 40%, 0 60%, 0 60%, 0 80%, 0 80%, 0 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(0 0, 37.5% 0, 37.5% 20%, 75% 20%, 75% 40%, 37.5% 40%, 37.5% 60%, 0 60%, 0 80%, 75% 80%, 75% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 20%, 100% 20%, 100% 40%, 100% 40%, 100% 60%, 100% 60%, 100% 80%, 100% 80%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes bubble {
+  0% {
+    clip-path: circle(4% at 50% 95%);
+  }
+  50% {
+    clip-path: circle(28% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(85% at 50% 50%);
+  }
+}
+
+@keyframes slam {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes torch {
+  0% {
+    clip-path: circle(14% at 15% 70%);
+  }
+  50% {
+    clip-path: circle(16% at 65% 40%);
+  }
+  100% {
+    clip-path: circle(85% at 50% 50%);
+  }
+}
+
+@keyframes beam {
+  0% {
+    clip-path: inset(44% 100% 44% 0);
+  }
+  45% {
+    clip-path: inset(44% 0 44% 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateX(-100%);
+    animation-timing-function: ease-in;
+  }
+  60%,
+  100% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  80% {
+    transform: translateX(-5%);
+    animation-timing-function: ease-in;
+  }
+}

@@ -1,70 +1,84 @@
 import Link from 'next/link';
-import ProjectCard from '@/components/ProjectCard';
-import Reveal from '@/components/Reveal';
+import Entrances from '@/components/Entrances';
+import GameTrack from '@/components/GameTrack';
+import ProjectImage from '@/components/ProjectImage';
 import SocialLinks from '@/components/SocialLinks';
 import { projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
 import styles from './page.module.css';
 
+const stops = [
+  { id: 'top', label: 'Hello', color: '#dcddff' },
+  ...projects.map(({ slug, title, color }) => ({ id: slug, label: title, color })),
+];
+
 export default function Home() {
   return (
     <main>
-      <section className={styles.hero}>
-        <div className="container">
-          <Reveal>
-            <div className={styles.heroContent}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={asset('/images/profile.svg')}
-                alt="Pada Cherdchoothai portrait"
-                width={200}
-                height={200}
-                className={styles.avatar}
-              />
-              <h1>Pada Cherdchoothai</h1>
-              <p className={styles.role}>
-                Gameplay Programmer <span className={styles.divider}>·</span>{' '}
-                Technical Designer
-              </p>
-              <p className={styles.pitch}>
-                I build game systems that feel great to play and tools that feel
-                great to design with — from custom C++ engines to networked
-                VR multiplayer.
-              </p>
-              <div className={styles.actions}>
-                <a href="#projects" className={styles.primaryBtn}>
-                  View Projects
-                </a>
-                <Link href="/contact/" className={styles.secondaryBtn}>
-                  Get in Touch
-                </Link>
-              </div>
-              <SocialLinks />
-            </div>
-          </Reveal>
+      <Entrances />
+      <GameTrack stops={stops} />
+      <section id="top" className={styles.intro}>
+        <div>
+          <h1>
+            Hello, I&apos;m <span className={styles.da}>Da</span>.
+          </h1>
+          <p>
+            I&apos;m a gameplay programmer and technical designer. I write game
+            code, and I build the tools that let designers change things without
+            touching it.
+          </p>
+          <p>
+            The latest game I worked on is Anonymized. It won first place at the
+            Bangkok site of Global Game Jam 2026, and since October it&apos;s
+            been out on Steam.
+          </p>
+          <SocialLinks />
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset('/images/da.jpg')}
+          alt="Da at the Anonymized booth"
+          width={1200}
+          height={1200}
+        />
       </section>
 
-      <section id="projects" className={styles.projects}>
-        <div className="container">
-          <Reveal>
-            <h2 className={styles.sectionTitle}>
-              Projects<span className={styles.titleDot}>.</span>
-            </h2>
-            <p className={styles.sectionSub}>
-              Five games across Unity, Unreal Engine 5, and a from-scratch C++
-              engine — 2022 to today.
-            </p>
-          </Reveal>
-          <div className={styles.grid}>
-            {projects.map((project, i) => (
-              <Reveal key={project.slug} delay={Math.min(i, 2) * 80}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {projects.map((project, i) => {
+        const href = `/projects/${project.slug}/`;
+        return (
+          <article
+            key={project.slug}
+            id={project.slug}
+            data-enter={project.slug}
+            className={styles.game}
+            style={{ background: project.color, color: project.ink }}
+          >
+            {/* The heading links to the same page, so keyboards and screen readers skip this one */}
+            <Link href={href} className={styles.still} tabIndex={-1} aria-hidden="true">
+              <ProjectImage figure={project.still} eager={i === 0} />
+              <video data-clip muted loop playsInline preload="none" src={asset(`/videos/clips/${project.slug}.mp4`)} />
+            </Link>
+            <div className={styles.text}>
+              <h2>
+                <Link href={href}>{project.title}</Link> <span>{project.year}</span>
+              </h2>
+              <p>{project.summary}</p>
+              <p>{project.credit}</p>
+              {project.award && <p>{project.award}</p>}
+              <ul className="links">
+                <li>
+                  <Link href={href}>{project.more}</Link>
+                </li>
+                {project.links.map((link) => (
+                  <li key={link.url}>
+                    <a href={link.url}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })}
     </main>
   );
 }

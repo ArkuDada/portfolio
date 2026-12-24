@@ -1,62 +1,99 @@
+export interface Figure {
+  /** File name inside public/images/projects */
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
   year: string;
-  tagline: string;
-  description: string;
-  image: string;
-  engine: string;
-  technologies: string[];
-  roles: string[];
-  team?: string;
-  teamSize?: string;
-  achievement?: string;
-  /** Private/unlisted YouTube video ID — set when trailer is uploaded */
+  /** One or two sentences: what you do in the game */
+  summary: string;
+  /** What Da did, and in which engine */
+  credit: string;
+  award?: string;
+  /** Background taken from the game's own art, and a text colour that is readable on it */
+  color: string;
+  ink: string;
+  still: Figure;
+  /** Has public/videos/<slug>.mp4, with <slug>-title.jpg as its poster */
+  video?: boolean;
+  /** Label of the link to the project page */
+  more: string;
+  links: { label: string; url: string }[];
+  sections: { heading?: string; text: string[]; figures?: Figure[] }[];
+  /** Public or unlisted YouTube video ID of a longer gameplay video */
   youtubeId?: string;
-  links: {
-    label: string;
-    url: string;
-  }[];
-  highlights: {
-    title: string;
-    detail: string;
-  }[];
 }
 
 export const projects: Project[] = [
   {
+    slug: 'anonymized',
+    title: 'Anonymized',
+    year: '2026',
+    summary:
+      'You play a digital rat hacking its way through a retro-futuristic computer. Some arrow-key combos turn the rat red, blue or yellow, and each colour gets you through the firewalls that match.',
+    credit: 'Producer and lead programmer. Unity 6.',
+    award: 'First place, Global Game Jam 2026 at Game Dev Hub Bangkok. Finalist, Thailand Rising Star Awards 2026.',
+    color: '#04167f',
+    ink: '#ffffff',
+    still: { src: 'anonymized.jpg', width: 1600, height: 900, alt: 'The rat, coloured blue, on a grid of red, blue and yellow firewalls, with the three arrow combos listed on the right' },
+    video: true,
+    more: 'About the game',
+    links: [
+      { label: 'Anonymized on Steam', url: 'https://store.steampowered.com/app/4548240/Anonymized/' },
+      { label: 'Free demo', url: 'https://store.steampowered.com/app/4765400/ANONYMIZED_Demo/' },
+      { label: 'Jam version on itch.io', url: 'https://arkudada.itch.io/anonymized' },
+    ],
+    sections: [
+      {
+        text: [
+          'Anonymized is a logic puzzle on a grid. Your moves are also your input: press the right run of arrows and the rat changes colour, which lets it walk through firewalls of that colour. Getting to the exit means planning a route that spells out the combos you need.',
+          'Later on the colours mix, and there are more layers of cyberspace to dig through, each with its own look and rules. The full game has over 100 puzzles.',
+        ],
+        figures: [
+          { src: 'anonymized-start.jpg', width: 1600, height: 900, alt: 'The Professor asks the rat to bring the Source Cheese; three steps right lead through a red firewall', caption: 'The first level: move right enough times and you turn red' },
+          { src: 'anonymized-mixing.jpg', width: 1600, height: 900, alt: 'A purple rat on a grid with purple, green, blue and yellow firewalls', caption: 'Mixed colours' },
+          { src: 'anonymized-layer.jpg', width: 1600, height: 900, alt: 'A blue rat in a green level with pipes and rows of small gates', caption: 'A later layer' },
+        ],
+      },
+      {
+        heading: 'From jam to Steam',
+        text: [
+          'It started at Global Game Jam 2026, where our team, Serious Rodents, won first place at the Bangkok site. We kept going, and the full game came out on Steam on 30 October 2026.',
+          'Along the way it was a finalist at the Thailand Rising Star Awards and in Rising Tide 4, and had a booth at Thailand Game Festival 2026.',
+        ],
+        figures: [
+          { src: 'anonymized-ggj.jpg', width: 800, height: 450, alt: 'Four people holding a large first place cheque', caption: 'Global Game Jam 2026, Game Dev Hub, Bangkok' },
+          { src: 'anonymized-rising-star.jpg', width: 726, height: 408, alt: 'A presenter on stage beside a large screen showing an Anonymized level', caption: 'On stage at the Rising Star Awards' },
+          { src: 'anonymized-tgf.jpg', width: 726, height: 408, alt: 'Four people standing at the Anonymized booth', caption: 'Our booth at Thailand Game Festival' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'wxr',
     title: 'World X Recipe',
     year: '2025',
-    tagline: 'Arcade alien abduction — Global Game Jam 2025',
-    description:
-      'An arcade-inspired alien abduction game created for Global Game Jam 2025 under the "Bubble" theme. Built in 48 hours with Team Byte.bak, focusing on fast iteration and clean, modular systems that survived jam-speed development.',
-    image: '/images/projects/wxr.svg',
-    engine: 'Unity 3D',
-    technologies: ['Unity 3D', 'C#', 'Git'],
-    roles: ['Gameplay Programmer', 'Technical Designer'],
-    team: 'Team Byte.bak',
-    links: [{ label: 'Play on itch.io', url: 'https://arkudada.itch.io/wxr' }],
-    highlights: [
+    summary:
+      'Fly a UFO over a field and bubble up cows, chickens and wheat to fill the recipe before the clock runs out.',
+    credit: 'Gameplay programmer and technical designer. Unity. Made with Team Byte.bak for Global Game Jam 2025; the theme was “Bubble”.',
+    color: '#0e6b50',
+    ink: '#ffffff',
+    still: { src: 'wxr.jpg', width: 1280, height: 720, alt: 'A UFO over a green field with animals, crates and falling meteors, framed like an arcade cabinet' },
+    video: true,
+    more: 'What I did in the jam',
+    links: [{ label: 'Play it on itch.io', url: 'https://arkudada.itch.io/wxr' }],
+    sections: [
       {
-        title: 'Rapid prototyping under jam constraints',
-        detail:
-          'Drove iterative development across the 48-hour jam, keeping the build playable at every stage.',
-      },
-      {
-        title: 'Player controller & AI behavior',
-        detail:
-          'Implemented the core abduction controller and reactive AI behaviors for abductees.',
-      },
-      {
-        title: 'Modular spawning architecture',
-        detail:
-          'Designed an object spawning system flexible enough to rebalance the game in minutes, not hours.',
-      },
-      {
-        title: 'Technical leadership',
-        detail:
-          'Set up Git workflow and asset pipeline, coordinating the team to avoid integration bottlenecks.',
+        text: [
+          'I got a rough playable version running early so we could test the idea, then kept changing it as the team gave feedback.',
+          'In the finished game I wrote the UFO controls, the object spawning and the AI. I also set up our Git repository, split the programming tasks between us and sorted out the merge conflicts.',
+        ],
       },
     ],
   },
@@ -64,40 +101,35 @@ export const projects: Project[] = [
     slug: 'jj',
     title: 'Jiggly Jam',
     year: '2025',
-    tagline: 'Asymmetric VR/PC multiplayer dungeon battle',
-    description:
-      'An asymmetric multiplayer game pitting one VR dungeon master against four PC players fighting their way to the center of the dungeon. Built with Unity Netcode for GameObjects with real-time cross-device synchronization.',
-    image: '/images/projects/jj.svg',
-    engine: 'Unity 3D',
-    technologies: ['Unity 3D', 'C#', 'Netcode for GameObjects', 'VR', 'GitHub'],
-    roles: ['Gameplay Programmer', 'Tools Programmer'],
-    team: 'Team Ink inc.',
-    links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
-    highlights: [
+    summary:
+      'One player in VR is the dungeon master. The other four, on PC, fight their way to the centre of the dungeon to take them down.',
+    credit: 'Gameplay and tools programmer. Unity. Made with Team Ink inc.',
+    color: '#f0cf45',
+    ink: '#141414',
+    still: { src: 'jj.jpg', width: 1280, height: 720, alt: 'The VR player looks down into the dungeon while holding a hand of spell cards' },
+    video: true,
+    more: 'The spell tools I built',
+    links: [],
+    sections: [
       {
-        title: 'Cross-device networked multiplayer',
-        detail:
-          'Built networked systems enabling VR and PC clients to play together with real-time synchronization.',
+        text: [
+          'I wrote the systems that keep the VR player and the PC players in sync, using Unity’s Netcode for GameObjects, and the VR input and interactions for the dungeon master.',
+          'I also built editor tools. The designers had a lot of spells to add and balance, so I gave them windows inside Unity to do it in.',
+        ],
       },
       {
-        title: 'Custom Unity editor tooling',
-        detail:
-          'Developed IMGUI-based editor tools for spell configuration and ability prototyping, cutting designer iteration time.',
+        heading: 'Spell stats in a table',
+        text: ['Each spell gets one inspector with damage, cast count and area of effect laid out by tier, so you can read and change a whole spell at once.'],
+        figures: [{ src: 'jj-spell.jpg', width: 780, height: 500, alt: 'Unity inspector for the Fireball spell, with a table of stats for tiers 0 to 3' }],
       },
       {
-        title: 'Designer-friendly inspectors',
-        detail:
-          'Created custom inspectors that surface complex ability data in readable table formats.',
+        heading: 'Drawing a passcode',
+        text: ['Every spell has a passcode, a pattern of connected dots. Designers click the pattern out on a grid, see it drawn underneath, and can open a test scene to try it.'],
+        figures: [{ src: 'jj-passcode.jpg', width: 860, height: 660, alt: 'Unity inspector with a three by three grid and a preview of a triangle pattern' }],
       },
       {
-        title: 'Live gizmo visualization',
-        detail:
-          'Engineered gizmo systems linked to gameplay variables so designers see ranges and triggers update live in the scene view.',
-      },
-      {
-        title: 'VR input for asymmetric play',
-        detail:
-          'Implemented VR input systems supporting the dungeon master’s unique interaction model.',
+        heading: 'Seeing the range',
+        text: ['I also made a gizmo helper that ties shapes in the scene view to gameplay variables. Change a spell’s radius and the circle around it changes too.'],
       },
     ],
   },
@@ -105,35 +137,33 @@ export const projects: Project[] = [
     slug: 'unpuzzled',
     title: 'Unpuzzled Business',
     year: '2024',
-    tagline: 'UE5 escape room with an AI ghost companion',
-    description:
-      'A 3D escape room game built in Unreal Engine 5 where you escape a haunted house with a ghost companion. The ghost guides players through subtle movement and visual focus — helping without ever spoiling the puzzle.',
-    image: '/images/projects/unpuzzled.svg',
-    engine: 'Unreal Engine 5',
-    technologies: ['Unreal Engine 5', 'C++', 'Blueprints', 'Behavior Trees'],
-    roles: ['Gameplay Programmer', 'Technical Director'],
-    team: 'Team Haunted Mind',
-    links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
-    highlights: [
+    summary:
+      'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
+    credit: 'Gameplay programmer and technical director. Unreal Engine 5. Made with Team Haunted Mind.',
+    color: '#3b1d0e',
+    ink: '#ffffff',
+    still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
+    video: true,
+    more: 'How the ghost works',
+    links: [],
+    youtubeId: 'rljMJmTHYMU',
+    sections: [
       {
-        title: 'AI companion via Behavior Trees',
-        detail:
-          'Implemented an intelligent ghost that nudges players toward solutions through movement and gaze — assistance without answers.',
+        heading: 'Ghostie',
+        text: [
+          'Ghostie runs on an Unreal behavior tree. It wanders the room and drifts towards things that matter, so it can point you at a puzzle without giving the answer away. You can also call it back, have it possess things, and pet it.',
+        ],
+        figures: [
+          { src: 'unpuzzled-tree.jpg', width: 920, height: 560, alt: 'Part of the ghost behavior tree in Unreal', caption: 'Part of Ghostie’s behavior tree' },
+          { src: 'unpuzzled-spheres.jpg', width: 1280, height: 720, alt: 'A grey room with large red spheres around the desk', caption: 'Ghostie can’t go through the red spheres' },
+        ],
       },
       {
-        title: 'Component-based event architecture',
-        detail:
-          'Developed a flexible event system letting designers bind triggers to any actor and orchestrate dynamic interactions.',
-      },
-      {
-        title: 'Extensible interaction framework',
-        detail:
-          'Created base components for interactable objects, standardizing puzzle mechanics and shrinking the cost of new content.',
-      },
-      {
-        title: 'Cross-discipline pipelines',
-        detail:
-          'Established puzzle implementation and feedback pipelines with the design and audio departments.',
+        heading: 'Events and puzzles',
+        text: [
+          'I wrote the event system as a component. Designers attach it to any actor and use it to trigger things elsewhere in the game.',
+          'Everything you can pick up, open or turn shares one base component, so a new puzzle starts from something that already works. I worked with the designers and the audio team on how puzzles get set up and how they give feedback.',
+        ],
       },
     ],
   },
@@ -141,39 +171,28 @@ export const projects: Project[] = [
     slug: 'wow',
     title: "Will O' Witch",
     year: '2023',
-    tagline: 'Turn-based witch battles on a custom C++ engine',
-    description:
-      "A turn-based witch battle game made entirely with a custom C++ engine built on OpenGL. Every system — from the state machine to the animation curves — was written from scratch, plus external designer tooling built with Unity's IMGUI.",
-    image: '/images/projects/wow.svg',
-    engine: 'Custom C++ Engine',
-    technologies: ['C++', 'OpenGL', 'Custom Engine', 'IMGUI'],
-    roles: ['Gameplay Programmer', 'Producer'],
-    links: [{ label: 'Play on itch.io', url: 'https://arkudada.itch.io/wow' }],
-    highlights: [
+    summary: 'A turn-based duel between witches, running on a custom C++ engine built on OpenGL.',
+    credit: 'Gameplay programmer and producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
+    color: '#53b5bd',
+    ink: '#0b1416',
+    still: { src: 'wow.jpg', width: 1190, height: 670, alt: 'A fire witch casting a pillar of flame at her opponent' },
+    video: true,
+    more: 'How the spells work',
+    links: [{ label: 'Play it on itch.io', url: 'https://arkudada.itch.io/wow' }],
+    sections: [
       {
-        title: 'Custom engine gameplay stack',
-        detail:
-          'Implemented the game manager state machine, enemy AI, and spell system on top of a from-scratch C++/OpenGL engine.',
+        text: [
+          'All of the core game logic is mine. The custom engine had its limits, so I built a few systems to work around them.',
+          'The main one is an action list, which queues up things that happen in a turn and plays them one after another or together. I extended it to handle animation as well: moving, scaling and rotating objects along custom curves. I also wrote the event callbacks for keyboard input and UI.',
+        ],
       },
       {
-        title: 'Action list system',
-        detail:
-          'Built an action list architecture for sequencing gameplay actions cleanly across turns.',
-      },
-      {
-        title: 'Event callback system',
-        detail:
-          'Wrote the input and UI event layer handling keyboard and interface callbacks engine-wide.',
-      },
-      {
-        title: 'Animation with interpolation curves',
-        detail:
-          'Created an animation system driving object transformations with configurable easing curves.',
-      },
-      {
-        title: 'Designer tooling',
-        detail:
-          'Shipped a spell/config editor with serialization, deserialization, and error checking so designers never touched raw data files.',
+        heading: 'Spells as data',
+        text: ['Spells live in data files, not in code. I made an editor for them that checks for errors, so designers could change a value and save it without opening the codebase.'],
+        figures: [
+          { src: 'wow-editor.jpg', width: 768, height: 432, alt: 'Spell editor with fields for name, cast time, effect type and damage', caption: 'The spell editor' },
+          { src: 'wow-xml.jpg', width: 860, height: 470, alt: 'XML listing values for the Fireball spell', caption: 'Fireball, as the game reads it' },
+        ],
       },
     ],
   },
@@ -181,36 +200,28 @@ export const projects: Project[] = [
     slug: 'bumpboon',
     title: 'Bumpboon',
     year: '2022',
-    tagline: 'Pinball roguelike — Game Talent Showcase Thailand finalist',
-    description:
-      'A pinball-inspired roguelike built in Unity where players launch a ball strategically, weighing angles, bounces, and obstacles to maximize damage. Finalist at Game Talent Showcase Thailand 2022, built by a 12-person team using Agile.',
-    image: '/images/projects/bumpboon.svg',
-    engine: 'Unity 2D',
-    technologies: ['Unity 2D', 'C#', 'GitLab'],
-    roles: ['Gameplay Programmer', 'Producer'],
-    teamSize: '12-member team',
-    achievement: 'Finalist — Game Talent Showcase Thailand 2022',
-    links: [{ label: 'itch.io profile', url: 'https://arkudada.itch.io/' }],
-    highlights: [
+    summary: 'A roguelike where you are a monkey and you attack by playing pinball.',
+    credit: 'Gameplay programmer and producer on a team of 12. Unity.',
+    award: 'Finalist, Game Talent Showcase 2022, Thailand.',
+    color: '#ffa92e',
+    ink: '#1c1206',
+    still: { src: 'bumpboon.jpg', width: 1280, height: 672, alt: 'The monkey fights a toucan above a pinball table' },
+    video: true,
+    more: 'Making pinball into combat',
+    links: [{ label: 'Source on GitLab', url: 'https://gitlab.com/ArkuDada/bumpboon' }],
+    sections: [
       {
-        title: 'Turn-based physics combat',
-        detail:
-          'Designed the core loop where launch angle, bounce, and obstacles decide damage — strategy expressed through physics.',
+        heading: 'Pinball as an attack',
+        text: [
+          'Battles are turn-based. On your turn you launch a ball, and where it bounces decides how much damage you do. I built the battle system and the ball physics, and spent time on friction, gravity and bounce until it felt right.',
+          'I also did the items and power-ups, such as multi-ball and exploding balls, and the enemy AI.',
+        ],
+        figures: [{ src: 'bumpboon-table.jpg', width: 1280, height: 720, alt: 'A pinball table for one enemy, open in the Unity editor', caption: 'The bat’s table in Unity' }],
       },
       {
-        title: 'Tuned physics feel',
-        detail:
-          'Tuned friction, gravity, and bounce mechanics until ball movement felt satisfying every single launch.',
-      },
-      {
-        title: 'Items, power-ups & persistent upgrades',
-        detail:
-          'Built the buff, multi-ball, and explosive-impact systems plus roguelike persistent progression.',
-      },
-      {
-        title: 'Led a 12-person team',
-        detail:
-          'Ran Agile production across programmers, designers, artists, and audio; built the asset pipeline that kept integration friction low.',
+        heading: 'Running the team',
+        text: ['There were 12 of us: programmers, designers, artists and audio. As producer I handed out the work, and I set up how art and sound got into the game.'],
+        figures: [{ src: 'bumpboon-team.jpg', width: 350, height: 347, alt: 'Five people in monkey onesies in front of the Game Talent Showcase sign', caption: 'Game Talent Showcase 2022. Yes, we dressed up.' }],
       },
     ],
   },

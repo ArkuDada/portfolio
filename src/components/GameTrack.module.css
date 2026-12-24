@@ -1,0 +1,72 @@
+.track {
+  --tile: 2.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 var(--gutter);
+  background: #fff;
+  color: var(--ink);
+}
+
+.track nav {
+  position: relative;
+  display: flex;
+}
+
+.track a {
+  width: var(--tile);
+  height: var(--tile);
+  background: #dcddff;
+  border: 1px solid #04167f;
+}
+
+.track a:hover {
+  background: #fff;
+}
+
+.track a:focus-visible {
+  outline-color: var(--red);
+  outline-offset: -4px;
+}
+
+.rat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 0.3rem;
+  pointer-events: none;
+}
+
+.track button {
+  margin-left: auto;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rat {
+    transition: transform 0.1s;
+  }
+}
+
+@media (max-width: 800px) {
+  .track {
+    --tile: 2rem;
+  }
+
+  .label {
+    display: none;
+  }
+}

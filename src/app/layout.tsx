@@ -1,34 +1,21 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import './globals.css';
+import './motion.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-});
+const description =
+  'Games by Pada “Da” Cherdchoothai, gameplay programmer and technical designer. Unity, Unreal Engine 5 and custom C++.';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Pada Cherdchoothai — Gameplay Programmer & Technical Designer',
-    template: '%s — Pada Cherdchoothai',
+    default: 'Pada Cherdchoothai, gameplay programmer and technical designer',
+    template: '%s | Pada Cherdchoothai',
   },
-  description:
-    'Portfolio of Pada Cherdchoothai, a gameplay programmer and technical designer specializing in game systems, custom engines, networking, and tools.',
-  keywords: [
-    'gameplay programmer',
-    'technical designer',
-    'game developer',
-    'Unreal Engine',
-    'Unity',
-    'C++',
-    'portfolio',
-  ],
+  description,
   openGraph: {
-    title: 'Pada Cherdchoothai — Gameplay Programmer & Technical Designer',
-    description:
-      'Five shipped games across Unity, Unreal Engine 5, and a custom C++ engine.',
+    title: 'Pada Cherdchoothai, gameplay programmer and technical designer',
+    description,
     type: 'website',
   },
 };
@@ -39,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="en">
       <body>
         <Header />
         {children}

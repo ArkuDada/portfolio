@@ -1,122 +1,98 @@
-.hero {
-  padding: var(--space-16) 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgb(34 197 94 / 0.08), transparent),
-    var(--color-background);
-  border-bottom: 1px solid var(--color-border-subtle);
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(42%, 36rem);
+  gap: 2rem var(--gutter);
+  align-items: end;
+  padding-left: var(--gutter);
 }
 
-.heroContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-4);
+.intro > div {
+  padding: 2.5rem 0;
 }
 
-.avatar {
-  width: 200px;
-  height: 200px;
-  border-radius: var(--radius-full);
-  border: 2px solid rgb(34 197 94 / 0.4);
+.intro p {
+  max-width: 34rem;
+  margin: 1.25rem 0;
+}
+
+.intro img {
+  width: 100%;
+}
+
+.da {
+  color: var(--red);
+}
+
+.intro,
+.game {
+  scroll-margin-top: 2.75rem;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 62% minmax(0, 1fr);
+}
+
+.still {
+  position: relative;
+}
+
+/* Sits over the screenshot and shows once it has a frame to show */
+.still video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.role {
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--color-foreground);
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.divider {
-  color: var(--color-accent);
+.text {
+  padding: 2rem var(--gutter) 2rem clamp(1.25rem, 3vw, 3rem);
+  align-self: center;
 }
 
-.pitch {
+.text h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.text h2 a {
+  text-decoration: none;
+}
+
+.text h2 a:hover {
+  text-decoration: underline;
+}
+
+.text h2 span {
+  font-size: 1rem;
+}
+
+.text p {
   max-width: 34rem;
-  font-size: 1.0625rem;
+  margin: 0.9rem 0;
 }
 
-.actions {
-  display: flex;
-  gap: var(--space-4);
-  margin: var(--space-4) 0;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.primaryBtn,
-.secondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: var(--space-3) var(--space-8);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.primaryBtn {
-  background-color: var(--color-accent);
-  color: #052e16;
-}
-
-.primaryBtn:hover {
-  background-color: var(--color-accent-hover);
-  color: #052e16;
-  transform: translateY(-1px);
-}
-
-.secondaryBtn {
-  border: 1px solid var(--color-border);
-  color: var(--color-foreground);
-}
-
-.secondaryBtn:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.projects {
-  padding: var(--space-16) 0;
-}
-
-.sectionTitle {
-  margin-bottom: var(--space-2);
-}
-
-.titleDot {
-  color: var(--color-accent);
-}
-
-.sectionSub {
-  margin-bottom: var(--space-8);
-  max-width: 40rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-8);
-}
-
-@media (max-width: 768px) {
-  .hero {
-    padding: var(--space-12) 0;
+@media (max-width: 800px) {
+  .intro,
+  .game {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .avatar {
-    width: 160px;
-    height: 160px;
+  .intro {
+    gap: 0;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+  .intro > div {
+    padding: 1.5rem var(--gutter) 2rem 0;
+  }
+
+  .text {
+    padding: 1.5rem var(--gutter) 2.25rem;
   }
 }
