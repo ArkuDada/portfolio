@@ -25,16 +25,20 @@ jobs:
           node-version: 20
           cache: npm
 
+      - uses: actions/configure-pages@v5
+        id: pages
+
       - name: Install dependencies
         run: npm ci
 
       - name: Build static site
         run: npm run build
         env:
-          # For a project site (https://<user>.github.io/<repo>) the basePath
-          # must match the repo name. Delete this env for a custom domain or
-          # a <user>.github.io root repository.
-          BASE_PATH: /${{ github.event.repository.name }}
+          # Both follow the address set in Settings > Pages: "/portfolio" on
+          # github.io, empty on a custom domain. Re-run this workflow after
+          # changing the domain there.
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

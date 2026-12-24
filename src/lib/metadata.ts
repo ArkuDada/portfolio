@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { asset } from './asset';
 
-/** Link previews need full addresses. Change this when the site moves to its own domain. */
-export const siteOrigin = 'https://arkudada.github.io';
+/** Link previews need full addresses. The deploy workflow sets this from the Pages settings. */
+export const siteOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN!;
 
 export const shareImage = (path: string) => new URL(asset(path), siteOrigin).href;
 
