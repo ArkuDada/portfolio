@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { asset } from '@/lib/asset';
+import { pageMetadata } from '@/lib/metadata';
 import styles from './contact.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact',
   description: 'Email Pada Cherdchoothai about a game, a job or a question.',
-};
+});
 
 export default function Contact() {
   return (
@@ -14,7 +15,8 @@ export default function Contact() {
         <h1>Contact</h1>
         <p>
           If you have a question about my games, or a job you think I&apos;d fit,
-          send me an email.
+          send me an email. I&apos;m in Vancouver, and I&apos;m available for
+          co-op, internship or full-time roles from September 2027.
         </p>
         <p className={styles.email}>
           <a href="mailto:pada.ccth@gmail.com">pada.ccth@gmail.com</a>

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { asset } from '@/lib/asset';
+import { pageMetadata } from '@/lib/metadata';
 import styles from './about.module.css';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description:
     'Pada “Da” Cherdchoothai is a Master of Digital Media student in Vancouver and a DigiPen graduate in Computer Science and Game Design.',
-};
+});
 
 export default function About() {
   return (
@@ -29,9 +30,16 @@ export default function About() {
           September 2027.
         </p>
         <p>
+          I worked at Notero as a Unity developer twice. In 2022 I built gameplay
+          for Piano Adventure, and in 2024 I did networking and the iOS and
+          Android releases for Melody. I&apos;ve also taught: Unity to high
+          school students at Roong Aroon International School in 2023, and C# as
+          a teaching assistant at DigiPen in 2024.
+        </p>
+        <p>
           Most of my games are made in Unity with C#. Unpuzzled Business is
           Unreal Engine 5, and Will O&apos; Witch is C++ on a custom engine. I
-          also use Python, Java and Git.
+          also use Python, Java, Git, Perforce, SVN, FMOD and GitHub Actions.
         </p>
         <p>
           In my spare time I look for new board games to add to my collection and

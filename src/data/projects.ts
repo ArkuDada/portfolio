@@ -72,14 +72,15 @@ export const projects: Project[] = [
         heading: 'What I built',
         text: [
           'I wrote all of the code: the combo input that changes the rat’s colour, the tiles, the level flow, a boss fight with several phases and the cutscenes.',
-          'I also added the Steam achievements, saves and FMOD audio, and an editor tool that pulls translations from a spreadsheet. New versions build and upload to Steam on their own, and 458 automated tests check that nothing broke.',
+          'Some levels are stacked in layers, and you can drop from one to another. Every move can be undone. The game also checks whether the exit can still be reached, following conveyors and portals, and only tells you you’re stuck when you really are.',
+          'I also added the Steam achievements, saves and FMOD audio, and an editor tool that pulls translations from a spreadsheet. Tagged commits build and upload to Steam automatically, and 458 automated tests check that nothing broke.',
         ],
       },
       {
         heading: 'From jam to Steam',
         text: [
           'It started at Global Game Jam 2026, where our team, Serious Rodents, won first place at the Bangkok site. We kept going, and the full game came out on Steam on 30 October 2026.',
-          'Along the way it was a finalist at the Thailand Rising Star Awards and in Rising Tide 4, and had a booth at Thai Game Festival 2026.',
+          'Along the way it was a finalist at the Thailand Rising Star Awards and in Rising Tide 4, and had a booth at Thai Game Festival 2026 and at gamescom asia x Thailand Game Show 2026.',
         ],
         figures: [
           { src: 'anonymized-ggj.jpg', width: 800, height: 450, alt: 'Four people holding a large first place cheque', caption: 'Global Game Jam 2026, Game Dev Hub, Bangkok' },
@@ -107,7 +108,7 @@ export const projects: Project[] = [
       {
         text: [
           'Ingredients drift out of a portal. If the kitchen gets too full, the airlock opens and everything gets sucked into space.',
-          'We tried VR and a few other ways to control it before settling on PC with keyboard, mouse or gamepad.',
+          'I built a PC VR prototype with the tools held in your hands, and we tried a few other ways to control it before settling on PC with keyboard, mouse or gamepad.',
         ],
         figures: [{ src: 'skew-it-up-airlock.jpg', width: 1280, height: 720, alt: 'The kitchen wall has slid open onto black space, with fish, meat and a customer floating in front of it', caption: 'The airlock opening' }],
       },
@@ -126,6 +127,12 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: 'Days, money and the tutorial',
+        text: [
+          'Each day you have a limited number of skewers to earn a set amount of money. Between days you spend what you made on upgrades. I built that loop and the shop, and a tutorial that brings in the kitchen’s tools a few at a time over the first three days.',
+        ],
+      },
+      {
         heading: 'Controls',
         text: ['You can play the whole game on a gamepad and swap which hand holds which tool. The colours that show how cooked something is stay readable for colour-blind players.'],
       },
@@ -137,7 +144,7 @@ export const projects: Project[] = [
     year: '2025',
     summary:
       'Fly a UFO over a field and bubble up cows, chickens and wheat to fill the recipe before the clock runs out.',
-    credit: 'Gameplay Programmer and Technical Designer. Unity. Made with Team Byte.bak for Global Game Jam 2025; the theme was “Bubble”.',
+    credit: 'Gameplay Programmer and Technical Designer. Unity. Made with Team Byte.bak, a team of 12, for Global Game Jam 2025; the theme was “Bubble”.',
     color: '#0e6b50',
     ink: '#ffffff',
     still: { src: 'wxr.jpg', width: 1280, height: 720, alt: 'A UFO over a green field with animals, crates and falling meteors, framed like an arcade cabinet' },
@@ -149,6 +156,10 @@ export const projects: Project[] = [
         text: [
           'I got a rough playable version running early so we could test the idea, then kept changing it as the team gave feedback.',
           'In the finished game I wrote the UFO controls, the object spawning and the AI. I also set up our Git repository, split the programming tasks between us and sorted out the merge conflicts.',
+        ],
+        figures: [
+          { src: 'wxr-bubbles.jpg', width: 1280, height: 720, alt: 'The UFO hovers over the field with animals floating in bubbles beneath it', caption: 'Bubbling up animals' },
+          { src: 'wxr-recipe.jpg', width: 1280, height: 720, alt: 'Fireworks burst over three lit ingredient buttons and the UFO', caption: 'A finished recipe' },
         ],
       },
     ],
@@ -164,7 +175,7 @@ export const projects: Project[] = [
     ink: '#141414',
     still: { src: 'jj.jpg', width: 1280, height: 720, alt: 'The VR player looks down into the dungeon while holding a hand of spell cards' },
     video: true,
-    secondVideo: 'Trailer (work in progress)',
+    secondVideo: 'The spell tools in use',
     more: 'The spell tools I built',
     links: [],
     sections: [
@@ -196,7 +207,7 @@ export const projects: Project[] = [
     year: '2024',
     summary:
       'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
-    credit: 'Technical Director. Unreal Engine 5. Made with Team Haunted Mind.',
+    credit: 'Technical Director, leading six programmers on a team of ten. Unreal Engine 5. Made with Team Haunted Mind.',
     color: '#3b1d0e',
     ink: '#ffffff',
     still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
@@ -229,7 +240,7 @@ export const projects: Project[] = [
     title: "Will O' Witch",
     year: '2023',
     summary: 'A turn-based duel between witches, running on a custom C++ engine built on OpenGL.',
-    credit: 'Lead Programmer and Producer. I wrote the spells, the enemy AI and the state machine that runs the game.',
+    credit: 'Lead Programmer and Producer. I wrote the spells, the enemy AI and the state machine that runs the game. Made at King Mongkut’s University of Technology Thonburi.',
     color: '#53b5bd',
     ink: '#0b1416',
     still: { src: 'wow.jpg', width: 1190, height: 670, alt: 'A fire witch casting a pillar of flame at her opponent' },
@@ -267,7 +278,7 @@ export const projects: Project[] = [
     video: true,
     secondVideo: 'Gameplay',
     more: 'Making pinball into combat',
-    links: [{ label: 'Source on GitLab', url: 'https://gitlab.com/ArkuDada/bumpboon' }],
+    links: [{ label: 'Play it in your browser', url: 'https://arkudada.itch.io/bumpboon' }, { label: 'Source on GitLab', url: 'https://gitlab.com/ArkuDada/bumpboon' }],
     sections: [
       {
         heading: 'Pinball as an attack',
