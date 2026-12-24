@@ -21,11 +21,6 @@ html {
   --tile-line: #8e97ea;
 }
 
-[data-theme='dark'] .day-only,
-:root:not([data-theme='dark']) .night-only {
-  display: none;
-}
-
 /* A block in a game's own colour, set with --game and --game-ink; darker at night */
 .in-colour {
   background: var(--game);

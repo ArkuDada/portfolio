@@ -83,7 +83,11 @@ export default async function ProjectPage({ params }: Props) {
           {section.figures && (
             <div className={styles.figures}>
               {section.figures.map((figure) => (
-                <figure key={figure.src} data-enter={project.slug}>
+                <figure
+                  key={figure.src}
+                  data-enter={project.slug}
+                  style={{ maxWidth: `${figure.width / 14}rem` }}
+                >
                   <ProjectImage figure={figure} />
                   {figure.caption && <figcaption>{figure.caption}</figcaption>}
                 </figure>

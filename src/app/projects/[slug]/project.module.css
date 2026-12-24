@@ -58,6 +58,23 @@
   gap: 1.5rem;
 }
 
+/* Fills the column; the page caps small pictures so they don't blur */
+.figures img {
+  width: 100%;
+}
+
+/* A long run of photos goes two by two */
+@media (min-width: 801px) {
+  .figures:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .figures:has(> :nth-child(4)) img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
 .next {
   display: block;
   margin-top: 4rem;

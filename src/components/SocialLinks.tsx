@@ -1,5 +1,8 @@
+import { asset } from '@/lib/asset';
+
 const links = [
   { name: 'pada.ccth@gmail.com', url: 'mailto:pada.ccth@gmail.com' },
+  { name: 'Résumé', url: asset('/resume.pdf') },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pada-cherdchoothai/' },
   { name: 'GitHub', url: 'https://github.com/ArkuDada' },
   { name: 'itch.io', url: 'https://arkudada.itch.io/' },

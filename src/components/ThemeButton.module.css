@@ -1,0 +1,51 @@
+/* Two tiles from the game track, with the sun or the moon on one of them */
+.switch {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  width: 3.375rem;
+  border: 1px solid var(--tile-line);
+  background: #dcddff;
+}
+
+.knob {
+  display: block;
+  width: 50%;
+  background: #fff;
+  outline: 1px solid var(--tile-line);
+  fill: #04167f;
+}
+
+.moon,
+[data-theme='dark'] .sun {
+  display: none;
+}
+
+[data-theme='dark'] .moon {
+  display: block;
+}
+
+[data-theme='dark'] .track {
+  background: #1d2350;
+}
+
+[data-theme='dark'] .knob {
+  transform: translateX(100%);
+  background: #04167f;
+  fill: #f1ce46;
+}
+
+.switch:hover .track {
+  outline: 1px solid var(--tile-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .knob {
+    transition: transform 0.15s steps(4);
+  }
+}

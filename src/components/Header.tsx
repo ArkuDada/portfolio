@@ -24,13 +24,19 @@ export default function Header() {
           <Link
             key={link.href}
             href={link.href}
-            aria-current={pathname.replace(/\/?$/, '/') === link.href ? 'page' : undefined}
+            aria-current={
+              pathname.replace(/\/?$/, '/') === link.href
+                ? 'page'
+                : link.href === '/' && pathname.startsWith('/projects/')
+                  ? 'true'
+                  : undefined
+            }
           >
             {link.label}
           </Link>
         ))}
       </nav>
-      <ThemeButton className={styles.theme} />
+      <ThemeButton />
     </header>
   );
 }

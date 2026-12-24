@@ -2,6 +2,7 @@
   padding: 1rem var(--gutter);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 2.5rem;
 }
 
@@ -20,20 +21,6 @@
 .header a:hover,
 .header a[aria-current] {
   text-decoration: underline;
-}
-
-.theme {
-  padding: 0.5rem 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.theme:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .name {

@@ -16,6 +16,7 @@ export default function GameTrack({ stops }: { stops: Stop[] }) {
   const [at, setAt] = useState(0);
   const [facing, setFacing] = useState(1);
   const [playing, setPlaying] = useState(false);
+  const [pointed, setPointed] = useState<number | null>(null);
 
   useEffect(() => {
     setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -74,7 +75,10 @@ export default function GameTrack({ stops }: { stops: Stop[] }) {
             key={stop.id}
             href={`#${stop.id}`}
             aria-label={stop.label}
-            title={stop.label}
+            onPointerEnter={() => setPointed(i)}
+            onPointerLeave={() => setPointed(null)}
+            onFocus={() => setPointed(i)}
+            onBlur={() => setPointed(null)}
             aria-current={i === target ? 'true' : undefined}
             style={i < at ? { background: stop.color } : undefined}
           />
@@ -90,7 +94,7 @@ export default function GameTrack({ stops }: { stops: Stop[] }) {
         </span>
       </nav>
       <span className={styles.label} aria-hidden="true">
-        {stops[at].label}
+        {stops[pointed ?? at].label}
       </span>
       <button type="button" onClick={() => setPlaying(!playing)}>
         {playing ? 'Pause clips' : 'Play clips'}
