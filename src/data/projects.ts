@@ -100,7 +100,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'jj',
-    title: 'Jiggly Jam',
+    title: 'Jiggly Dungeon',
     year: '2024',
     summary:
       'One player in VR is the Dungeon Master. The other four, on PC, fight their way to the centre of the dungeon to take them down.',
@@ -116,6 +116,7 @@ export const projects: Project[] = [
         text: [
           'I wrote the systems that keep the VR player and the PC players in sync, using Unity’s Netcode for GameObjects, and the VR input and interactions for the Dungeon Master.',
           'I also built editor tools. The designers had a lot of spells to add and balance, so I gave them windows inside Unity to do it in.',
+          'During development the game was called Jiggly Jam, so that’s the name you’ll see in the video.',
         ],
       },
       {
