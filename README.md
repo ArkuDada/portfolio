@@ -18,7 +18,7 @@ npm run build    # static export to ./out
 2. In the repo: **Settings → Pages → Source → GitHub Actions**.
 3. Push — the included workflow (`.github/workflows/deploy.yml`) builds and deploys automatically.
 
-The workflow sets `BASE_PATH=/<repo-name>` so the site works at `https://<user>.github.io/<repo-name>`. If you use a **custom domain** or a `<user>.github.io` root repo, delete the `BASE_PATH` env block from the workflow.
+The workflow reads the site's address from **Settings → Pages**, so it works both at `https://<user>.github.io/<repo-name>` and on a custom domain. After changing the domain there, run the workflow again.
 
 ## Content lives in one place
 
