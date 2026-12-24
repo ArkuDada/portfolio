@@ -6,6 +6,7 @@ import ProjectImage from '@/components/ProjectImage';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { getProject, inColour, projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
+import { pageMetadata } from '@/lib/metadata';
 import styles from './project.module.css';
 
 interface Props {
@@ -20,10 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.summary,
-  };
+    image: `/images/projects/${project.still.src}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {

@@ -32,6 +32,10 @@ export default function Home() {
             Bangkok site of Global Game Jam 2026, and since October it&apos;s
             been out on Steam.
           </p>
+          <p>
+            I&apos;m in Vancouver, and I&apos;m available for co-op, internship
+            or full-time roles from September 2027.
+          </p>
           <SocialLinks />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
