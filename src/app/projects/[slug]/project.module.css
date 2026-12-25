@@ -63,6 +63,22 @@
   width: 100%;
 }
 
+.code {
+  min-width: 0;
+}
+
+.code figcaption {
+  margin: 0 0 0.5rem;
+}
+
+.code pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: color-mix(in srgb, var(--ink) 6%, var(--page));
+  font: 0.8125rem/1.6 Consolas, Menlo, monospace;
+  tab-size: 4;
+}
+
 /* A long run of photos goes two by two */
 @media (min-width: 801px) {
   .figures:has(> :nth-child(4)) {

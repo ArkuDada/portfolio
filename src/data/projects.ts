@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { comboMatch, spellQueue } from './code';
 
 export interface Figure {
   /** File name inside public/images/projects */
@@ -7,6 +8,14 @@ export interface Figure {
   height: number;
   alt: string;
   caption?: string;
+}
+
+export interface Code {
+  /** What the excerpt does, shown above it */
+  caption: string;
+  source: string;
+  /** Where the whole file can be read, if it is public */
+  url?: string;
 }
 
 export interface Project {
@@ -29,7 +38,7 @@ export interface Project {
   /** Label of the link to the project page */
   more: string;
   links: { label: string; url: string }[];
-  sections: { heading?: string; text: string[]; figures?: Figure[] }[];
+  sections: { heading?: string; text: string[]; figures?: Figure[]; code?: Code }[];
   /** Public or unlisted YouTube video ID of a longer gameplay video */
   youtubeId?: string;
 }
@@ -77,6 +86,14 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: 'Matching a combo',
+        text: [
+          'After every move, the game compares your latest moves with each colour’s combo. Combos can be different lengths, so each one is checked against its own number of recent moves.',
+          'Some mechanics let the same moves match several combos at once. So the function returns every colour that matches, and colour mixing combines them.',
+        ],
+        code: comboMatch,
+      },
+      {
         heading: 'From jam to Steam',
         text: [
           'It started at Global Game Jam 2026, where our team, Serious Rodents, won first place at the Bangkok site. We kept going, and the full game came out on Steam on 30 October 2026.',
@@ -103,7 +120,7 @@ export const projects: Project[] = [
     still: { src: 'skew-it-up.jpg', width: 1280, height: 720, alt: 'A full skewer and a laser held up in a space kitchen, with an orange pill-shaped alien customer watching' },
     video: true,
     more: 'How I built it',
-    links: [],
+    links: [{ label: 'Play it in your browser', url: 'https://arkudada.itch.io/skew-it-up' }],
     sections: [
       {
         text: [
@@ -135,6 +152,40 @@ export const projects: Project[] = [
       {
         heading: 'Controls',
         text: ['You can play the whole game on a gamepad and swap which hand holds which tool. The colours that show how cooked something is stay readable for colour-blind players.'],
+      },
+    ],
+  },
+  {
+    slug: 'unpuzzled',
+    title: 'Unpuzzled Business',
+    year: '2024',
+    summary:
+      'An escape room in a haunted house. You are stuck in there with Ghostie, a companion ghost that helps you solve each puzzle.',
+    credit: 'Technical Director, leading six programmers on a team of ten. Unreal Engine 5. Made with Team Haunted Mind.',
+    color: '#3b1d0e',
+    ink: '#ffffff',
+    still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
+    video: true,
+    more: 'How the ghost works',
+    links: [],
+    youtubeId: 'rljMJmTHYMU',
+    sections: [
+      {
+        heading: 'Ghostie',
+        text: [
+          'Ghostie runs on an Unreal Behavior Tree. It wanders the room and drifts towards things that matter, so it can point you at a puzzle without giving the answer away. You can also call it back, have it possess things, and pet it.',
+        ],
+        figures: [
+          { src: 'unpuzzled-tree.jpg', width: 920, height: 560, alt: 'Part of the ghost’s Behavior Tree in Unreal', caption: 'Part of Ghostie’s Behavior Tree' },
+          { src: 'unpuzzled-spheres.jpg', width: 1280, height: 720, alt: 'A grey room with large red spheres around the desk', caption: 'Ghostie can’t go through the red spheres' },
+        ],
+      },
+      {
+        heading: 'Events and puzzles',
+        text: [
+          'I wrote the event system as a component. Designers attach it to any actor and use it to trigger things elsewhere in the game.',
+          'Everything you can pick up, open or turn shares one base component, so a new puzzle starts from something that already works. I worked with the designers and the audio team on how puzzles get set up and how they give feedback.',
+        ],
       },
     ],
   },
@@ -202,40 +253,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'unpuzzled',
-    title: 'Unpuzzled Business',
-    year: '2024',
-    summary:
-      'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
-    credit: 'Technical Director, leading six programmers on a team of ten. Unreal Engine 5. Made with Team Haunted Mind.',
-    color: '#3b1d0e',
-    ink: '#ffffff',
-    still: { src: 'unpuzzled.jpg', width: 1280, height: 720, alt: 'A glowing green ghost floating through a dark room lit by an oil lamp' },
-    video: true,
-    more: 'How the ghost works',
-    links: [],
-    youtubeId: 'rljMJmTHYMU',
-    sections: [
-      {
-        heading: 'Ghostie',
-        text: [
-          'Ghostie runs on an Unreal Behavior Tree. It wanders the room and drifts towards things that matter, so it can point you at a puzzle without giving the answer away. You can also call it back, have it possess things, and pet it.',
-        ],
-        figures: [
-          { src: 'unpuzzled-tree.jpg', width: 920, height: 560, alt: 'Part of the ghost’s Behavior Tree in Unreal', caption: 'Part of Ghostie’s Behavior Tree' },
-          { src: 'unpuzzled-spheres.jpg', width: 1280, height: 720, alt: 'A grey room with large red spheres around the desk', caption: 'Ghostie can’t go through the red spheres' },
-        ],
-      },
-      {
-        heading: 'Events and puzzles',
-        text: [
-          'I wrote the event system as a component. Designers attach it to any actor and use it to trigger things elsewhere in the game.',
-          'Everything you can pick up, open or turn shares one base component, so a new puzzle starts from something that already works. I worked with the designers and the audio team on how puzzles get set up and how they give feedback.',
-        ],
-      },
-    ],
-  },
-  {
     slug: 'wow',
     title: "Will O' Witch",
     year: '2023',
@@ -247,13 +264,24 @@ export const projects: Project[] = [
     video: true,
     secondVideo: 'Gameplay',
     more: 'How the spells work',
-    links: [{ label: 'Play it on itch.io', url: 'https://arkudada.itch.io/wow' }],
+    links: [
+      { label: 'Play it on itch.io', url: 'https://arkudada.itch.io/wow' },
+      { label: 'Source on GitHub', url: 'https://github.com/Arcant-Spell-Producktion/Project-Pentagram' },
+    ],
     sections: [
       {
         text: [
           'All of the core game logic is mine. The custom engine had its limits, so I built a few systems to work around them.',
           'The main one is an action list, which queues up things that happen in a turn and plays them one after another or together. I extended it to handle animation as well: moving, scaling and rotating objects along custom curves. I also wrote the event callbacks for keyboard input and UI.',
         ],
+      },
+      {
+        heading: 'A spell as a queue',
+        text: [
+          'Each spell on screen is a queue of small steps: move, wait, hit, fade out. A step runs every frame until it calls Next(), which resets the timer and starts the one after it.',
+          'That keeps a new spell short. The fireball flies across, hits and finishes in three lines.',
+        ],
+        code: spellQueue,
       },
       {
         heading: 'Spells as data',

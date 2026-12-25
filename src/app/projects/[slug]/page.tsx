@@ -96,6 +96,17 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </div>
           )}
+          {section.code && (
+            <figure className={styles.code}>
+              <figcaption>
+                {section.code.url ? <a href={section.code.url}>{section.code.caption}</a> : section.code.caption}
+              </figcaption>
+              {/* Focusable, so a keyboard can scroll the long lines */}
+              <pre tabIndex={0} aria-label={section.code.caption}>
+                <code>{section.code.source}</code>
+              </pre>
+            </figure>
+          )}
         </section>
       ))}
 
