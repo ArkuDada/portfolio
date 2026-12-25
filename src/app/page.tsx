@@ -23,18 +23,19 @@ export default function Home() {
             Hello, I&apos;m <span className={styles.da}>Da</span>.
           </h1>
           <p>
-            I&apos;m a Gameplay Programmer and Technical Designer. I write game
-            code, and I build the tools that let designers change things without
-            touching it.
+            I&apos;m a gameplay programmer working in Unity (C#) and Unreal
+            Engine 5 (C++). I write game systems, and I build the tools that let
+            designers change things without touching code.
           </p>
           <p>
-            The latest game I worked on is Anonymized. It won first place at the
-            Bangkok site of Global Game Jam 2026, and since October it&apos;s
-            been out on Steam.
+            I was project lead and the only programmer on Anonymized. It won
+            first place at the Bangkok site of Global Game Jam 2026 and came out
+            on Steam in October.
           </p>
           <p>
-            I&apos;m in Vancouver, and I&apos;m available for co-op, internship
-            or full-time roles from September 2027.
+            I&apos;m in Vancouver, studying for a Master of Digital Media until
+            March 2028. I&apos;m available for co-op, internship or full-time
+            roles from September 2027.
           </p>
           <SocialLinks />
         </div>
