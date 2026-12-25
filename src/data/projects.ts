@@ -160,7 +160,7 @@ export const projects: Project[] = [
     title: 'Unpuzzled Business',
     year: '2024',
     summary:
-      'An escape room in a haunted house. You are stuck in there with Ghostie, a ghost who hints at what to look at next.',
+      'An escape room in a haunted house. You are stuck in there with Ghostie, a companion ghost that helps you solve each puzzle.',
     credit: 'Technical Director, leading six programmers on a team of ten. Unreal Engine 5. Made with Team Haunted Mind.',
     color: '#3b1d0e',
     ink: '#ffffff',
