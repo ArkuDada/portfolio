@@ -29,8 +29,8 @@ export default function Home() {
           </p>
           <p>
             I was project lead and the only programmer on Anonymized. It won
-            first place at the Bangkok site of Global Game Jam 2026 and came out
-            on Steam in October.
+            first place at the Bangkok site of Global Game Jam 2026 and came out{' '}
+            <a href="https://store.steampowered.com/app/4548240/Anonymized/">on Steam</a> in October.
           </p>
           <p>
             I&apos;m in Vancouver, studying for a Master of Digital Media until
@@ -50,6 +50,8 @@ export default function Home() {
 
       {projects.map((project, i) => {
         const href = `/projects/${project.slug}/`;
+        const { steam } = project;
+        const store = steam && `https://store.steampowered.com/app/${steam.appId}/`;
         return (
           <article
             key={project.slug}
@@ -58,6 +60,11 @@ export default function Home() {
             className={`in-colour ${styles.game}`}
             style={inColour(project)}
           >
+            {steam && (
+              <a href={store} className={styles.banner}>
+                <ProjectImage figure={steam.banner} eager />
+              </a>
+            )}
             {/* The heading links to the same page, so keyboards and screen readers skip this one */}
             <Link href={href} className={styles.still} tabIndex={-1} aria-hidden="true">
               <ProjectImage figure={project.still} eager={i === 0} />
@@ -65,20 +72,36 @@ export default function Home() {
             </Link>
             <div className={styles.text}>
               <h2>
-                <Link href={href}>{project.title}</Link> <span>{project.year}</span>
+                <Link href={href}>{project.title}</Link> {!steam && <span>{project.year}</span>}
               </h2>
+              {steam && (
+                <p className={styles.released}>
+                  Released <a href={store}>on Steam</a>, {steam.released}
+                </p>
+              )}
               <p>{project.summary}</p>
               <p>{project.credit}</p>
               {project.award && <p>{project.award}</p>}
+              {steam && (
+                <iframe
+                  className={styles.widget}
+                  src={`https://store.steampowered.com/widget/${steam.appId}/`}
+                  title={`Buy ${project.title} on Steam`}
+                  height={190}
+                  loading="lazy"
+                />
+              )}
               <ul className="links">
                 <li>
                   <Link href={href}>{project.more}</Link>
                 </li>
-                {project.links.map((link) => (
-                  <li key={link.url}>
-                    <a href={link.url}>{link.label}</a>
-                  </li>
-                ))}
+                {project.links
+                  .filter((link) => !store || !link.url.startsWith(store))
+                  .map((link) => (
+                    <li key={link.url}>
+                      <a href={link.url}>{link.label}</a>
+                    </li>
+                  ))}
               </ul>
             </div>
           </article>
