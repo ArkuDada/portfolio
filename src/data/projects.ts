@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { comboMatch, spellQueue } from './code';
 
 export interface Figure {
@@ -16,6 +16,15 @@ export interface Code {
   source: string;
   /** Where the whole file can be read, if it is public */
   url?: string;
+}
+
+export interface Section {
+  heading?: string;
+  text: string[];
+  figures?: Figure[];
+  /** Something drawn on the page itself, beside the text */
+  visual?: ReactNode;
+  code?: Code;
 }
 
 export interface Project {
@@ -38,7 +47,7 @@ export interface Project {
   /** Label of the link to the project page */
   more: string;
   links: { label: string; url: string }[];
-  sections: { heading?: string; text: string[]; figures?: Figure[]; code?: Code }[];
+  sections: Section[];
   /** Public or unlisted YouTube video ID of a longer gameplay video */
   youtubeId?: string;
 }

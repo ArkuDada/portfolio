@@ -1,0 +1,20 @@
+.maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+}
+
+.map {
+  display: grid;
+  gap: 2px;
+}
+
+.tile {
+  position: relative;
+}
+
+.tile svg {
+  position: absolute;
+  inset: 12%;
+  color: #dcddff;
+}

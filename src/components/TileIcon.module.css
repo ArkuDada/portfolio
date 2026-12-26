@@ -1,0 +1,6 @@
+.icon {
+  display: block;
+  aspect-ratio: 1;
+  background-size: 1000% 2800%;
+  image-rendering: pixelated;
+}

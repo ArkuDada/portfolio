@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Entrances from '@/components/Entrances';
 import ProjectImage from '@/components/ProjectImage';
+import Sections from '@/components/Sections';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
+import { devlogOf } from '@/data/devlog';
 import { getProject, inColour, projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
 import { pageMetadata } from '@/lib/metadata';
@@ -35,6 +37,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
+  const devlog = devlogOf(project.slug);
 
   return (
     <main>
@@ -74,41 +77,22 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </div>
 
-      {project.sections.map((section, i) => (
-        <section key={section.heading ?? i} className={styles.section}>
+      <Sections sections={project.sections} slug={project.slug} />
+
+      {devlog.length > 0 && (
+        <section className={styles.section}>
           <div className={styles.text}>
-            {section.heading && <h2>{section.heading}</h2>}
-            {section.text.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            <h2>Devlog</h2>
+            {devlog.map((entry) => (
+              <p key={entry.slug}>
+                <Link href={`/projects/${project.slug}/devlog/${entry.slug}/`}>{entry.title}</Link>
+                <br />
+                {entry.summary}
+              </p>
             ))}
           </div>
-          {section.figures && (
-            <div className={styles.figures}>
-              {section.figures.map((figure) => (
-                <figure
-                  key={figure.src}
-                  data-enter={project.slug}
-                  style={{ maxWidth: `${figure.width / 14}rem` }}
-                >
-                  <ProjectImage figure={figure} />
-                  {figure.caption && <figcaption>{figure.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          )}
-          {section.code && (
-            <figure className={styles.code}>
-              <figcaption>
-                {section.code.url ? <a href={section.code.url}>{section.code.caption}</a> : section.code.caption}
-              </figcaption>
-              {/* Focusable, so a keyboard can scroll the long lines */}
-              <pre tabIndex={0} aria-label={section.code.caption}>
-                <code>{section.code.source}</code>
-              </pre>
-            </figure>
-          )}
         </section>
-      ))}
+      )}
 
       {project.secondVideo && (
         <section className={styles.section}>
