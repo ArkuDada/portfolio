@@ -69,6 +69,7 @@
 
 .code figcaption {
   margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .code pre {

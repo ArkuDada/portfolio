@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+}
+
+.grid button {
+  padding: 2px;
+  border: 0;
+  background: #3c3f4a;
+  cursor: pointer;
+}
+
+.grid button[aria-pressed='true'] {
+  background: #ffffff;
+  outline: 3px solid #d81e1e;
+  z-index: 1;
+}
+
+.grid button:focus-visible {
+  outline: 3px solid currentColor;
+  z-index: 1;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.chapters p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}

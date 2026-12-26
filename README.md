@@ -24,6 +24,8 @@ The workflow reads the site's address from **Settings → Pages**, so it works b
 
 All project text, links, colours and pictures are in [`src/data/projects.ts`](src/data/projects.ts). Adding a game = adding one object to that array; the home page, project page and static export pick it up.
 
+Devlog pages are in [`src/data/devlog.tsx`](src/data/devlog.tsx). Adding one object there makes the page and links it from its game's page.
+
 The résumé on the About page is `public/resume.pdf`; replace that file to update it.
 
 Pictures go in `public/images/projects`, videos in `public/videos`. The home page also plays a short silent loop per game from `public/videos/clips/<slug>.mp4`.

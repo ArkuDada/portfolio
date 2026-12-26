@@ -83,3 +83,99 @@ void FireSpell1::Initialize()
     QueueDoneEvent();
 }`,
 };
+
+export const undoMove: Code = {
+  caption: 'C#, from IUndoAble.cs and AnonymizedPlayerController.State.cs',
+  source: `public interface IUndoAble
+{
+    void Undo();
+}
+
+private void UndoMovement()
+{
+    if (_savedStates.Count <= 1)
+    {
+        return;
+    }
+
+    int lastIndex = _savedStates.Count - 1;
+    PlayerState currentState = _savedStates[lastIndex];
+    _savedStates.RemoveAt(lastIndex);
+    // ...
+    PlayerState previousState = _savedStates.LastOrDefault();
+    // ...
+    UndoStateObjects(currentState);
+
+    RestorePlayerState(previousState);
+    // ...
+    if (currentState.LastInput == InputSequenceEnum.Mix)
+    {
+        UndoMovement();
+    }
+    // ...
+}
+
+private void UndoStateObjects(PlayerState currentState)
+{
+    foreach (var undoAble in currentState.UndoAbleObjects)
+    {
+        undoAble.Undo();
+    }
+}`,
+};
+
+export const layerPreview: Code = {
+  caption: 'C#, from MultiLayerLevelManager.cs',
+  source: `private void SetPreviewLayer(GameColorEnum color, bool isPreview)
+{
+    LevelLayerTilemap target = GetLevelLayerTilemap(color);
+    if (target)
+    {
+        target.gameObject.SetActive(isPreview);
+        int _GameplayLayerMaskIndex = AnonymizedTransformHelper.GameplayLayerMaskIndex;
+        int _GameplayOverlayLayerMaskIndex = AnonymizedTransformHelper.GameplayOverlayLayerMaskIndex;
+
+        int maskTarget = isPreview ? _GameplayOverlayLayerMaskIndex : _GameplayLayerMaskIndex;
+        int maskCurrent = !isPreview ? _GameplayOverlayLayerMaskIndex : _GameplayLayerMaskIndex;
+
+        target.transform.ChangeLayersRecursivelyVerify(maskCurrent, maskTarget);
+    }
+}
+
+private void SetCurrentLayerToPreview(bool isPreview)
+{
+    var current = GetLevelLayerTilemap(_currentLayerColor);
+    if (current == null) return;
+    current.transform.localPosition = isPreview ? new Vector3(0, 0, 8) : new Vector3(0, 0, 0);
+}`,
+};
+
+export const moveResult: Code = {
+  caption: 'C#, from AnonymizedPlayerController.Movement.cs',
+  source: `private MovementResultEnum GetMovementResultEnum(GameColorEnum targetColor, bool bCanMove, bool hitFirewall,
+    bool validColorSequence)
+{
+    if (bCanMove)
+    {
+        if (hitFirewall)
+        {
+            return validColorSequence
+                ? MovementResultEnum.ValidFireWallMorphMove
+                : MovementResultEnum.ValidFireWallMove;
+        }
+
+        return validColorSequence
+            ? MovementResultEnum.ValidMorphMove
+            : MovementResultEnum.ValidMove;
+    }
+
+    if (hitFirewall)
+    {
+        return validColorSequence && targetColor == _playerData.playerColor
+            ? MovementResultEnum.HitFireWallShock
+            : MovementResultEnum.HitFireWall;
+    }
+
+    return MovementResultEnum.InvalidMove;
+}`,
+};
