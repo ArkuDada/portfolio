@@ -40,8 +40,8 @@ export interface Project {
   color: string;
   ink: string;
   still: Figure;
-  /** Out on Steam: the home page gives it a banner and Steam's store widget */
-  steam?: { appId: number; released: string; banner: Figure };
+  /** Out on Steam: the home page gives it a banner, and both pages show Steam's store box */
+  steam?: { appId: number; demoAppId: number; released: string; banner: Figure };
   /** Has public/videos/<slug>.mp4, with <slug>-title.jpg as its poster */
   video?: boolean;
   /** Heading of a second video, public/videos/<slug>-2.mp4 with <slug>-2.jpg as its poster */
@@ -71,6 +71,7 @@ export const projects: Project[] = [
     still: { src: 'anonymized.jpg', width: 1600, height: 900, alt: 'The rat, coloured blue, on a grid of red, blue and yellow firewalls, with the three arrow combos listed on the right' },
     steam: {
       appId: 4548240,
+      demoAppId: 4765400,
       released: '30 October 2026',
       banner: { src: 'anonymized-title.jpg', width: 1280, height: 720, alt: 'Anonymized, available now' },
     },

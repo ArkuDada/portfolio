@@ -1,0 +1,8 @@
+/* Steam sets the height; the page's dark mode would paint a white box behind it */
+.widget {
+  display: block;
+  width: 100%;
+  max-width: 646px;
+  border: 0;
+  color-scheme: light;
+}

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Entrances from '@/components/Entrances';
 import ProjectImage from '@/components/ProjectImage';
 import Sections from '@/components/Sections';
+import SteamWidget from '@/components/SteamWidget';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { devlogOf } from '@/data/devlog';
 import { getProject, inColour, projects } from '@/data/projects';
@@ -73,6 +74,12 @@ export default async function ProjectPage({ params }: Props) {
             />
           ) : (
             <ProjectImage figure={project.still} eager />
+          )}
+          {project.steam && (
+            <div className={styles.steam}>
+              <SteamWidget appId={project.steam.appId} title={`Buy ${project.title} on Steam`} />
+              <SteamWidget appId={project.steam.demoAppId} title={`Free ${project.title} demo on Steam`} />
+            </div>
           )}
         </div>
       </div>

@@ -3,6 +3,7 @@ import Entrances from '@/components/Entrances';
 import GameTrack from '@/components/GameTrack';
 import ProjectImage from '@/components/ProjectImage';
 import SocialLinks from '@/components/SocialLinks';
+import SteamWidget from '@/components/SteamWidget';
 import { inColour, projects } from '@/data/projects';
 import { asset } from '@/lib/asset';
 import styles from './page.module.css';
@@ -83,13 +84,9 @@ export default function Home() {
               <p>{project.credit}</p>
               {project.award && <p>{project.award}</p>}
               {steam && (
-                <iframe
-                  className={styles.widget}
-                  src={`https://store.steampowered.com/widget/${steam.appId}/`}
-                  title={`Buy ${project.title} on Steam`}
-                  height={190}
-                  loading="lazy"
-                />
+                <div className={styles.widget}>
+                  <SteamWidget appId={steam.appId} title={`Buy ${project.title} on Steam`} />
+                </div>
               )}
               <ul className="links">
                 <li>
