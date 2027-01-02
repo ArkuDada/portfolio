@@ -4,7 +4,7 @@ import styles from './Footer.module.css';
 export default function Footer() {
   return (
     <footer className={styles.footer}>
-      <p>Pada Cherdchoothai</p>
+      <p>© 2027 Pada Cherdchoothai. All rights reserved.</p>
       <SocialLinks />
     </footer>
   );
