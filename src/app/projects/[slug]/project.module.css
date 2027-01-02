@@ -15,6 +15,14 @@
   width: 100%;
 }
 
+/* Full game and demo side by side when both fit */
+.steam {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
 .section {
   padding: 3rem var(--gutter) 0;
   display: grid;
@@ -126,5 +134,9 @@
 
   .media {
     margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .steam {
+    padding: 0 0.75rem 1rem;
   }
 }

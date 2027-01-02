@@ -64,14 +64,8 @@
   font-weight: 700;
 }
 
-/* Steam sets the height; the page's dark mode would paint a white box behind it */
 .widget {
-  display: block;
-  width: 100%;
-  max-width: 646px;
   margin: 1.25rem 0 0.5rem;
-  border: 0;
-  color-scheme: light;
 }
 
 .still {
@@ -154,7 +148,6 @@
   }
 
   .widget {
-    width: calc(100% + 1rem);
     margin-inline: -0.5rem;
   }
 
