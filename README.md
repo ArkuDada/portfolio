@@ -26,6 +26,8 @@ All project text, links, colours and pictures are in [`src/data/projects.ts`](sr
 
 Devlog pages are in [`src/data/devlog.tsx`](src/data/devlog.tsx). Adding one object there makes the page and links it from its game's page.
 
+Short links such as `/itch` and `/itch/bumpboon` forward to itch.io. They are listed in [`src/data/itch.ts`](src/data/itch.ts); add a game's name there to give it one.
+
 The résumé on the About page is `public/resume.pdf`; replace that file to update it.
 
 Pictures go in `public/images/projects`, videos in `public/videos`. The home page also plays a short silent loop per game from `public/videos/clips/<slug>.mp4`.
